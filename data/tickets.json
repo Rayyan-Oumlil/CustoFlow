@@ -3,188 +3,188 @@
     "ticket_id": "test_ticket",
     "status": "open"
   },
-  "TICKET-E12296AA": {
-    "ticket_id": "TICKET-E12296AA",
+  "TICKET-FD72CFE0": {
+    "ticket_id": "TICKET-FD72CFE0",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "in_progress",
-    "created_at": "2026-12-13T20:01:42.791150",
-    "session_id": "test_session_1797192102.791058",
-    "user_id": "test_user_1797192102.79107",
-    "updated_at": "2026-12-13T20:01:42.802298",
+    "created_at": "2026-12-13T20:05:22.217801",
+    "session_id": "test_session_1797192322.217724",
+    "user_id": "test_user_1797192322.217733",
+    "updated_at": "2026-12-13T20:05:22.228316",
     "notes": [
       {
         "note": "Working on it",
-        "timestamp": "2026-12-13T20:01:42.802310",
+        "timestamp": "2026-12-13T20:05:22.228324",
         "type": "status_change"
       }
     ]
   },
-  "TICKET-C21F50FD": {
-    "ticket_id": "TICKET-C21F50FD",
+  "TICKET-2D1E230B": {
+    "ticket_id": "TICKET-2D1E230B",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "open",
-    "created_at": "2026-12-13T20:01:42.804127",
-    "session_id": "test_session_1797192102.804028",
-    "user_id": "test_user_1797192102.804036"
+    "created_at": "2026-12-13T20:05:22.229817",
+    "session_id": "test_session_1797192322.229744",
+    "user_id": "test_user_1797192322.229749"
   },
-  "TICKET-9C3F88EE": {
-    "ticket_id": "TICKET-9C3F88EE",
+  "TICKET-294F5E9B": {
+    "ticket_id": "TICKET-294F5E9B",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "closed",
-    "created_at": "2026-12-13T20:01:43.020223",
-    "session_id": "test_session_1797192103.020071",
-    "user_id": "test_user_1797192103.020087",
-    "updated_at": "2026-12-13T20:01:43.032579",
+    "created_at": "2026-12-13T20:05:22.444290",
+    "session_id": "test_session_1797192322.444181",
+    "user_id": "test_user_1797192322.444192",
+    "updated_at": "2026-12-13T20:05:22.456803",
     "notes": [
       {
         "note": "Resolved",
-        "timestamp": "2026-12-13T20:01:43.032595",
+        "timestamp": "2026-12-13T20:05:22.456815",
         "type": "status_change"
       }
     ]
   },
-  "TICKET-B9FB1549": {
-    "ticket_id": "TICKET-B9FB1549",
+  "TICKET-D0E29FC0": {
+    "ticket_id": "TICKET-D0E29FC0",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "closed",
-    "created_at": "2026-12-13T20:01:43.035059",
-    "session_id": "test_session_1797192103.034946",
-    "user_id": "test_user_1797192103.034957",
-    "updated_at": "2026-12-13T20:01:43.147594",
+    "created_at": "2026-12-13T20:05:22.459074",
+    "session_id": "test_session_1797192322.458995",
+    "user_id": "test_user_1797192322.459002",
+    "updated_at": "2026-12-13T20:05:22.570679",
     "notes": [
       {
         "note": "Customer request",
-        "timestamp": "2026-12-13T20:01:43.147609",
+        "timestamp": "2026-12-13T20:05:22.570695",
         "type": "status_change"
       }
     ]
   },
-  "TICKET-5E469AC3": {
-    "ticket_id": "TICKET-5E469AC3",
+  "TICKET-A8CF2DD2": {
+    "ticket_id": "TICKET-A8CF2DD2",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "closed",
-    "created_at": "2026-12-13T20:01:43.150259",
-    "session_id": "test_session_1797192103.150146",
-    "user_id": "test_user_1797192103.150157",
-    "updated_at": "2026-12-13T20:01:43.262361"
+    "created_at": "2026-12-13T20:05:22.573991",
+    "session_id": "test_session_1797192322.573872",
+    "user_id": "test_user_1797192322.573882",
+    "updated_at": "2026-12-13T20:05:22.691069"
   },
-  "TICKET-50773966": {
-    "ticket_id": "TICKET-50773966",
+  "TICKET-54A82028": {
+    "ticket_id": "TICKET-54A82028",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "high",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.469668",
-    "session_id": "test_session_1797192103.469565",
-    "user_id": "test_user_1797192103.469577",
-    "updated_at": "2026-12-13T20:01:43.684159"
+    "created_at": "2026-12-13T20:05:22.899621",
+    "session_id": "test_session_1797192322.899467",
+    "user_id": "test_user_1797192322.899478",
+    "updated_at": "2026-12-13T20:05:23.113496"
   },
-  "TICKET-4AF69C30": {
-    "ticket_id": "TICKET-4AF69C30",
+  "TICKET-5CB30E6A": {
+    "ticket_id": "TICKET-5CB30E6A",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.687385",
-    "session_id": "test_session_1797192103.687229",
-    "user_id": "test_user_1797192103.687239"
+    "created_at": "2026-12-13T20:05:23.115922",
+    "session_id": "test_session_1797192323.115832",
+    "user_id": "test_user_1797192323.11584"
   },
-  "TICKET-82023B17": {
-    "ticket_id": "TICKET-82023B17",
+  "TICKET-FF980348": {
+    "ticket_id": "TICKET-FF980348",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.905237",
-    "session_id": "test_session_1797192103.9051",
-    "user_id": "test_user_1797192103.905112",
-    "updated_at": "2026-12-13T20:01:43.918979"
+    "created_at": "2026-12-13T20:05:23.331678",
+    "session_id": "test_session_1797192323.331499",
+    "user_id": "test_user_1797192323.331512",
+    "updated_at": "2026-12-13T20:05:23.344445"
   },
-  "TICKET-69B35ED3": {
-    "ticket_id": "TICKET-69B35ED3",
+  "TICKET-48D35371": {
+    "ticket_id": "TICKET-48D35371",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "in_progress",
-    "created_at": "2026-12-13T20:01:43.920238",
-    "session_id": "test_session_1797192103.920143",
-    "user_id": "test_user_1797192103.920154",
-    "updated_at": "2026-12-13T20:01:43.931137"
+    "created_at": "2026-12-13T20:05:23.345340",
+    "session_id": "test_session_1797192323.345259",
+    "user_id": "test_user_1797192323.345266",
+    "updated_at": "2026-12-13T20:05:23.355473"
   },
-  "TICKET-32FD56B8": {
-    "ticket_id": "TICKET-32FD56B8",
+  "TICKET-93BFBB66": {
+    "ticket_id": "TICKET-93BFBB66",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "resolved",
-    "created_at": "2026-12-13T20:01:43.931893",
-    "session_id": "test_session_1797192103.931806",
-    "user_id": "test_user_1797192103.931814",
-    "updated_at": "2026-12-13T20:01:43.942719"
+    "created_at": "2026-12-13T20:05:23.356210",
+    "session_id": "test_session_1797192323.356142",
+    "user_id": "test_user_1797192323.356147",
+    "updated_at": "2026-12-13T20:05:23.366071"
   },
-  "TICKET-4BC10836": {
-    "ticket_id": "TICKET-4BC10836",
+  "TICKET-E2E64FD4": {
+    "ticket_id": "TICKET-E2E64FD4",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "closed",
-    "created_at": "2026-12-13T20:01:43.943454",
-    "session_id": "test_session_1797192103.943364",
-    "user_id": "test_user_1797192103.943373",
-    "updated_at": "2026-12-13T20:01:43.953924"
+    "created_at": "2026-12-13T20:05:23.366888",
+    "session_id": "test_session_1797192323.366817",
+    "user_id": "test_user_1797192323.366823",
+    "updated_at": "2026-12-13T20:05:23.376668"
   },
-  "TICKET-08C42188": {
-    "ticket_id": "TICKET-08C42188",
+  "TICKET-B49EAB04": {
+    "ticket_id": "TICKET-B49EAB04",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "low",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.956199",
-    "session_id": "test_session_1797192103.956057",
-    "user_id": "test_user_1797192103.956067",
-    "updated_at": "2026-12-13T20:01:43.966896"
+    "created_at": "2026-12-13T20:05:23.378834",
+    "session_id": "test_session_1797192323.37875",
+    "user_id": "test_user_1797192323.378754",
+    "updated_at": "2026-12-13T20:05:23.388800"
   },
-  "TICKET-4ABF783A": {
-    "ticket_id": "TICKET-4ABF783A",
+  "TICKET-6B742B56": {
+    "ticket_id": "TICKET-6B742B56",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "normal",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.967689",
-    "session_id": "test_session_1797192103.967605",
-    "user_id": "test_user_1797192103.967614",
-    "updated_at": "2026-12-13T20:01:43.978042"
+    "created_at": "2026-12-13T20:05:23.389540",
+    "session_id": "test_session_1797192323.389471",
+    "user_id": "test_user_1797192323.389476",
+    "updated_at": "2026-12-13T20:05:23.399214"
   },
-  "TICKET-18CDDF33": {
-    "ticket_id": "TICKET-18CDDF33",
+  "TICKET-22AAA1D6": {
+    "ticket_id": "TICKET-22AAA1D6",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "high",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.978771",
-    "session_id": "test_session_1797192103.978685",
-    "user_id": "test_user_1797192103.978693",
-    "updated_at": "2026-12-13T20:01:43.989583"
+    "created_at": "2026-12-13T20:05:23.399946",
+    "session_id": "test_session_1797192323.399874",
+    "user_id": "test_user_1797192323.399879",
+    "updated_at": "2026-12-13T20:05:23.409417"
   },
-  "TICKET-81BB697B": {
-    "ticket_id": "TICKET-81BB697B",
+  "TICKET-0429F009": {
+    "ticket_id": "TICKET-0429F009",
     "customer_id": "cust_001",
     "issue": "Test issue",
     "priority": "urgent",
     "status": "open",
-    "created_at": "2026-12-13T20:01:43.990309",
-    "session_id": "test_session_1797192103.990223",
-    "user_id": "test_user_1797192103.990233",
-    "updated_at": "2026-12-13T20:01:44.000740"
+    "created_at": "2026-12-13T20:05:23.410194",
+    "session_id": "test_session_1797192323.410121",
+    "user_id": "test_user_1797192323.410125",
+    "updated_at": "2026-12-13T20:05:23.419895"
   }
 }
