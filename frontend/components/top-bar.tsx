@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { useStore } from "@/lib/store"
+import { DEMO_MODE } from "@/lib/mock-data"
 
 const NAV = [
   { label: "Overview",   href: "/" },
@@ -42,7 +43,6 @@ export function TopBar() {
           return (
             <Link key={href} href={href} className={isActive ? "active" : ""}>
               {label}
-              {label === "Tickets" && !isActive && <span className="nbadge" />}
             </Link>
           )
         })}
@@ -50,12 +50,7 @@ export function TopBar() {
 
       <div style={{ flex: 1 }} />
 
-      {/* Search bar (cosmetic — ⌘K shortcut) */}
-      <div className="ws-search" role="button" aria-label="Search">
-        <span style={{ fontSize: 16, color: "var(--ws-mut)" }}>⌕</span>
-        <span>Search…</span>
-        <span className="ws-kbd">⌘K</span>
-      </div>
+      {DEMO_MODE && <span className="ws-demo-badge" title="Dashboards show sample data">Demo data</span>}
 
       {/* Theme toggle */}
       {mounted && (
@@ -69,8 +64,6 @@ export function TopBar() {
         </button>
       )}
 
-      {/* Avatar */}
-      <div className="ws-avatar">R</div>
     </header>
   )
 }

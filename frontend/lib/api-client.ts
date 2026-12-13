@@ -7,6 +7,11 @@ if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
 
 interface RequestOptions { retries?: number }
 
+// Operator builds only: the API requires this header on admin endpoints when ADMIN_API_KEY is set.
+// Anything NEXT_PUBLIC_* ships to the browser, so never set it on a public customer-facing deploy.
+const ADMIN_KEY = process.env.NEXT_PUBLIC_ADMIN_KEY
+const authHeaders = (): Record<string, string> => (ADMIN_KEY ? { "X-Admin-Key": ADMIN_KEY } : {})
+
 async function safeFetch<T>(
   fetchFn: () => Promise<Response>,
   retries: number = 3,
@@ -66,7 +71,7 @@ async function safeFetch<T>(
 
 export const apiClient = {
   async get<T>(endpoint: string, opts: RequestOptions = {}): Promise<T> {
-    return safeFetch<T>(() => fetch(`${API_BASE_URL}${endpoint}`), opts.retries ?? 3)
+    return safeFetch<T>(() => fetch(`${API_BASE_URL}${endpoint}`, { headers: authHeaders() }), opts.retries ?? 3)
   },
 
   // POSTs are not retried by default: most of them (e.g. /chat) are not idempotent,
@@ -75,7 +80,7 @@ export const apiClient = {
     return safeFetch<T>(() =>
       fetch(`${API_BASE_URL}${endpoint}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify(data),
       }),
       opts.retries ?? 0
@@ -86,6 +91,7 @@ export const apiClient = {
     return safeFetch<T>(() =>
       fetch(`${API_BASE_URL}${endpoint}`, {
         method: "DELETE",
+        headers: authHeaders(),
       })
     )
   },
@@ -94,7 +100,7 @@ export const apiClient = {
     return safeFetch<T>(() =>
       fetch(`${API_BASE_URL}${endpoint}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify(data),
       })
     )
@@ -125,7 +131,7 @@ export const apiClient = {
     try {
       const response = await fetch(`${API_BASE_URL}/speech/synthesize`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ text, language_code: languageCode, voice_name: voiceName }),
       })
       
