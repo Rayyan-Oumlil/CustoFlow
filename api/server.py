@@ -301,7 +301,10 @@ async def chat(request: ChatRequest, http_request: Request):
                 "refund policy", "shipping", "delivery", "order status", "track", "my order",
                 "cancel order", "return policy", "faq", "help with", "information about"
             ]
-            is_simple_question = any(keyword in message_lower for keyword in simple_question_keywords)
+            import re as _re
+            # Whole words/phrases only: plain substrings made "is" match "this", so nearly everything passed
+            is_simple_question = any(_re.search(rf"\b{_re.escape(k)}\b", message_lower) for k in simple_question_keywords if len(k) > 3 or " " in k) \
+                or _re.match(r"^(what|where|when|how|is|are|do|does|can)\b", message_lower) is not None
             
             # Block only if it's NOT a simple question (complex/escalation request)
             if not is_simple_question:
@@ -509,20 +512,6 @@ async def chat(request: ChatRequest, http_request: Request):
                                             last_tool_result = result
                                             logger.info(f"✅ Added dict result to tool_results (total: {len(tool_results)})")
                                             
-                                            # Try to detect agent from response content
-                                            # Look for patterns that indicate which agent responded
-                                            result_str = str(result).lower()
-                                            if not detected_agent:  # Only if not already detected
-                                                if "order" in result_str and ("status" in result_str or "tracking" in result_str):
-                                                    detected_agent = "order_agent"
-                                                    logger.info("Detected order_agent from response content")
-                                                elif "ticket" in result_str and ("created" in result_str or "id" in result_str):
-                                                    detected_agent = "escalation_agent"
-                                                    logger.info("Detected escalation_agent from response content")
-                                                elif "refund" in result_str or "shipping" in result_str or "policy" in result_str:
-                                                    detected_agent = "faq_agent"
-                                                    logger.info("Detected faq_agent from response content")
-                                            
                                             # Also extract specific fields if available
                                             if "answer" in result:
                                                 tool_results.append(result["answer"])
@@ -535,18 +524,6 @@ async def chat(request: ChatRequest, http_request: Request):
                                             all_texts.append(result)  # Also add to all_texts so it can be selected as final response
                                             logger.info(f"Captured agent response text from function_response (length: {len(result)})")
                                             
-                                            # Try to detect agent from text content
-                                            if not detected_agent:
-                                                result_lower = result.lower()
-                                                if "order" in result_lower and ("status" in result_lower or "tracking" in result_lower or "order id" in result_lower):
-                                                    detected_agent = "order_agent"
-                                                    logger.info("Detected order_agent from text content")
-                                                elif "ticket" in result_lower and ("created" in result_lower or "ticket id" in result_lower):
-                                                    detected_agent = "escalation_agent"
-                                                    logger.info("Detected escalation_agent from text content")
-                                                elif "refund" in result_lower or "shipping" in result_lower or "policy" in result_lower:
-                                                    detected_agent = "faq_agent"
-                                                    logger.info("Detected faq_agent from text content")
                                     except:
                                         pass
                         

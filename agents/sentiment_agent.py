@@ -36,13 +36,9 @@ sentiment_agent = LlmAgent(
     3. Urgency: "low", "medium", or "high"
     4. Escalation needed: true or false
     
-    A2A PROTOCOL (Agent-to-Agent Communication):
-    If you detect high urgency (urgency="high") and escalation_recommended=true, you can directly call escalation_agent 
-    to create a ticket with the appropriate priority based on the urgency level.
-    - For high urgency + negative sentiment: Call escalation_agent with priority="urgent"
-    - For medium urgency + negative sentiment: Call escalation_agent with priority="high"
-    - This allows immediate ticket creation without requiring the orchestrator to route again
-    
+    You only analyze. Do not create tickets: the orchestrator decides whether to escalate,
+    so a ticket is never created twice for the same message.
+
     Respond with ONLY a JSON object in this format:
     {
         "sentiment": "positive|neutral|negative",
@@ -52,14 +48,6 @@ sentiment_agent = LlmAgent(
         "reason": "brief explanation"
     }
     
-    If escalation_recommended is true and urgency is "high" or "medium", you may also call escalation_agent 
-    directly to create a ticket with appropriate priority.
     """,
     tools=[],
 )
-
-# Add A2A protocol: Sentiment agent can call Escalation agent
-# Import here to avoid circular dependency
-from agents.escalation_agent import escalation_agent
-sentiment_agent.tools.append(AgentTool(escalation_agent))
-

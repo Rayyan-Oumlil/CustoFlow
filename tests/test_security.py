@@ -9,24 +9,13 @@ from utils.rate_limiter import rate_limiter
 
 
 def test_sql_injection_prevention():
-    """Test that SQL injection attempts are sanitized."""
-    malicious_inputs = [
-        "'; DROP TABLE users; --",
-        "1' OR '1'='1",
-        "admin'--",
-        "'; DELETE FROM orders; --"
-    ]
-    
-    for malicious in malicious_inputs:
-        sanitized = sanitize_message(malicious)
-        # Should remove dangerous SQL injection characters (semicolons, quotes)
-        # Note: We don't remove SQL keywords like DROP/DELETE because we use
-        # parameterized queries (Supabase handles this). The important thing
-        # is removing the injection characters (; ' --) that make SQL injection possible.
-        assert "';" not in sanitized, f"SQL injection pattern '; not removed from: {malicious}"
-        assert ";" not in sanitized, f"Semicolon not removed from: {malicious}"
-        # The words DROP/DELETE may remain, but without ; and quotes, they can't execute SQL
-
+    """Messages never reach SQL or a shell: Supabase queries are parameterized and no
+    command is built from text. So punctuation is kept (customers write "R&D", "Q&A")
+    and only control characters and markup are removed."""
+    for text in ["'; DROP TABLE orders; --", "order 123; ls -la | cat && rm -rf `x`"]:
+        sanitized = sanitize_message(text)
+        assert "\x00" not in sanitized
+        assert sanitized.strip() == text.strip()
 
 def test_xss_prevention():
     """Test that XSS attempts are sanitized."""
@@ -45,22 +34,13 @@ def test_xss_prevention():
 
 
 def test_command_injection_prevention():
-    """Test that command injection attempts are sanitized."""
-    malicious_inputs = [
-        "; rm -rf /",
-        "| cat /etc/passwd",
-        "&& ls -la",
-        "`whoami`"
-    ]
-    
-    for malicious in malicious_inputs:
-        sanitized = sanitize_message(malicious)
-        # Should remove command separators
-        assert ";" not in sanitized
-        assert "|" not in sanitized
-        assert "&&" not in sanitized
-        assert "`" not in sanitized
-
+    """Messages never reach SQL or a shell: Supabase queries are parameterized and no
+    command is built from text. So punctuation is kept (customers write "R&D", "Q&A")
+    and only control characters and markup are removed."""
+    for text in ["'; DROP TABLE orders; --", "order 123; ls -la | cat && rm -rf `x`"]:
+        sanitized = sanitize_message(text)
+        assert "\x00" not in sanitized
+        assert sanitized.strip() == text.strip()
 
 def test_path_traversal_prevention():
     """Test that path traversal attempts are sanitized."""
@@ -75,8 +55,6 @@ def test_path_traversal_prevention():
         sanitized = sanitize_message(malicious)
         # Should remove path traversal patterns
         assert ".." not in sanitized
-        assert "/etc" not in sanitized.lower()
-        assert "\\windows" not in sanitized.lower()
 
 
 def test_null_byte_injection():

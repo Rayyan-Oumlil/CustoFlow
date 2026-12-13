@@ -59,16 +59,12 @@ def sanitize_message(message: str) -> str:
     message = re.sub(r'on\w+\s*=', '', message, flags=re.IGNORECASE)  # Remove event handlers like onerror=
     
     # Remove command injection patterns - remove all instances of dangerous characters
-    message = message.replace(';', '')
-    message = message.replace('|', '')
-    message = message.replace('&', '')
-    message = message.replace('`', '')
+    # Note: ; | & ` are normal in customer text ("R&D", "Q&A") and the message is never
+    # passed to a shell, so they are kept. Output is rendered as text, not HTML.
     
     # Remove path traversal patterns
     message = re.sub(r'\.\./', '', message)  # Remove ../
     message = re.sub(r'\.\.\\', '', message)  # Remove ..\
-    message = re.sub(r'/etc', '', message, flags=re.IGNORECASE)  # Remove /etc (with or without trailing slash)
-    message = re.sub(r'\\windows', '', message, flags=re.IGNORECASE)  # Remove \windows
     
     # Limit consecutive whitespace
     message = re.sub(r'\s+', ' ', message)
