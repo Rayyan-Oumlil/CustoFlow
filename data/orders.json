@@ -3,6 +3,22 @@
     "order_id": "test_order",
     "status": "test"
   },
+  "TEST_DELETE_ISOLATE_002": {
+    "order_id": "TEST_DELETE_ISOLATE_002",
+    "customer_id": "cust_001",
+    "status": "processing",
+    "total": 100.0,
+    "items": [
+      {
+        "name": "Test Item",
+        "quantity": 1,
+        "price": 100.0
+      }
+    ],
+    "order_date": "2025-01-01",
+    "created_at": "2025-01-01T00:00:00",
+    "updated_at": "2025-01-01T00:00:00"
+  },
   "TEST_CANCEL_001": {
     "order_id": "TEST_CANCEL_001",
     "customer_id": "cust_001",
@@ -16,66 +32,18 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.584285",
-    "updated_at": "2026-12-13T20:13:33.584697",
+    "created_at": "2025-11-30T14:53:44.910923",
+    "updated_at": "2025-11-30T14:53:44.918110",
     "metadata": {
       "status_changes": [
         {
           "from": "processing",
           "to": "cancelled",
           "reason": "Customer request",
-          "timestamp": "2026-12-13T20:13:33.584701"
+          "timestamp": "2025-11-30T14:53:44.918114"
         }
       ]
     }
-  },
-  "TEST_CANCEL_002": {
-    "order_id": "TEST_CANCEL_002",
-    "customer_id": "cust_001",
-    "status": "cancelled",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.585789",
-    "updated_at": "2026-12-13T20:13:33.585794"
-  },
-  "TEST_CANCEL_003": {
-    "order_id": "TEST_CANCEL_003",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.587007",
-    "updated_at": "2026-12-13T20:13:33.587012"
-  },
-  "TEST_CANCEL_004": {
-    "order_id": "TEST_CANCEL_004",
-    "customer_id": "cust_001",
-    "status": "delivered",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.588213",
-    "updated_at": "2026-12-13T20:13:33.588218"
   },
   "TEST_NOTE_001": {
     "order_id": "TEST_NOTE_001",
@@ -90,32 +58,16 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.592462",
-    "updated_at": "2026-12-13T20:13:33.593237",
+    "created_at": "2025-11-30T14:53:49.065520",
+    "updated_at": "2025-11-30T14:53:49.073977",
     "notes": [
       {
         "note": "Test note",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.593230",
+        "timestamp": "2025-11-30T14:53:49.073970",
         "added_by": "agent"
       }
     ]
-  },
-  "TEST_NOTE_002": {
-    "order_id": "TEST_NOTE_002",
-    "customer_id": "cust_001",
-    "status": "processing",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.595216",
-    "updated_at": "2026-12-13T20:13:33.595221"
   },
   "TEST_NOTE_003": {
     "order_id": "TEST_NOTE_003",
@@ -130,25 +82,25 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.597385",
-    "updated_at": "2026-12-13T20:13:33.598518",
+    "created_at": "2025-11-30T14:53:50.350320",
+    "updated_at": "2025-11-30T14:53:50.367788",
     "notes": [
       {
         "note": "Note 0",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.597862",
+        "timestamp": "2025-11-30T14:53:50.358284",
         "added_by": "agent"
       },
       {
         "note": "Note 1",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.598200",
+        "timestamp": "2025-11-30T14:53:50.363410",
         "added_by": "agent"
       },
       {
         "note": "Note 2",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.598516",
+        "timestamp": "2025-11-30T14:53:50.367784",
         "added_by": "agent"
       }
     ]
@@ -166,13 +118,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.599736",
-    "updated_at": "2026-12-13T20:13:33.600274",
+    "created_at": "2025-11-30T14:53:50.390974",
+    "updated_at": "2025-11-30T14:53:50.397027",
     "notes": [
       {
         "note": "REFUND REQUEST: Item damaged. Amount: $50.00. Status: Pending approval.",
         "note_type": "refund_request",
-        "timestamp": "2026-12-13T20:13:33.600270",
+        "timestamp": "2025-11-30T14:53:50.397022",
         "added_by": "agent"
       }
     ]
@@ -190,48 +142,16 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.601419",
-    "updated_at": "2026-12-13T20:13:33.601973",
+    "created_at": "2025-11-30T14:53:50.399150",
+    "updated_at": "2025-11-30T14:53:50.408410",
     "notes": [
       {
         "note": "REFUND REQUEST: Customer request. Amount: $100.00. Status: Pending approval.",
         "note_type": "refund_request",
-        "timestamp": "2026-12-13T20:13:33.601970",
+        "timestamp": "2025-11-30T14:53:50.408407",
         "added_by": "agent"
       }
     ]
-  },
-  "TEST_REFUND_003": {
-    "order_id": "TEST_REFUND_003",
-    "customer_id": "cust_001",
-    "status": "processing",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.603450",
-    "updated_at": "2026-12-13T20:13:33.603454"
-  },
-  "TEST_REFUND_004": {
-    "order_id": "TEST_REFUND_004",
-    "customer_id": "cust_001",
-    "status": "cancelled",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.604711",
-    "updated_at": "2026-12-13T20:13:33.604715"
   },
   "TEST_STATUS_001": {
     "order_id": "TEST_STATUS_001",
@@ -246,55 +166,23 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.606000",
-    "updated_at": "2026-12-13T20:13:33.606558",
+    "created_at": "2025-11-30T14:53:52.129524",
+    "updated_at": "2025-11-30T14:53:52.143283",
     "metadata": {
       "status_changes": [
         {
           "from": "processing",
           "to": "shipped",
           "reason": "Order shipped",
-          "timestamp": "2026-12-13T20:13:33.606563"
+          "timestamp": "2025-11-30T14:53:52.143290"
         }
       ]
     }
   },
-  "TEST_STATUS_002": {
-    "order_id": "TEST_STATUS_002",
-    "customer_id": "cust_001",
-    "status": "processing",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.607851",
-    "updated_at": "2026-12-13T20:13:33.607856"
-  },
-  "TEST_STATUS_003": {
-    "order_id": "TEST_STATUS_003",
-    "customer_id": "cust_001",
-    "status": "delivered",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.609182",
-    "updated_at": "2026-12-13T20:13:33.609187"
-  },
   "TEST_DATE_001": {
     "order_id": "TEST_DATE_001",
     "customer_id": "cust_001",
-    "status": "delivery_soon",
+    "status": "delivering",
     "total": 100.0,
     "items": [
       {
@@ -304,40 +192,8 @@
       }
     ],
     "estimated_delivery": "2025-12-25",
-    "created_at": "2026-12-13T20:13:33.610514",
-    "updated_at": "2026-12-13T20:13:33.611289"
-  },
-  "TEST_DATE_002": {
-    "order_id": "TEST_DATE_002",
-    "customer_id": "cust_001",
-    "status": "processing",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.612644",
-    "updated_at": "2026-12-13T20:13:33.612649"
-  },
-  "TEST_DATE_003": {
-    "order_id": "TEST_DATE_003",
-    "customer_id": "cust_001",
-    "status": "delivered",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.613944",
-    "updated_at": "2026-12-13T20:13:33.613949"
+    "created_at": "2025-11-30T14:53:53.966936",
+    "updated_at": "2025-11-30T14:53:53.975272"
   },
   "TEST_DATE_004": {
     "order_id": "TEST_DATE_004",
@@ -352,8 +208,8 @@
       }
     ],
     "estimated_delivery": "2024-01-01",
-    "created_at": "2026-12-13T20:13:33.615449",
-    "updated_at": "2026-12-13T20:13:33.616196"
+    "created_at": "2025-11-30T14:53:55.794400",
+    "updated_at": "2025-11-30T14:53:55.811150"
   },
   "TEST_NOTE_STATUS_0": {
     "order_id": "TEST_NOTE_STATUS_0",
@@ -368,13 +224,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.617527",
-    "updated_at": "2026-12-13T20:13:33.618326",
+    "created_at": "2025-11-30T14:53:55.819712",
+    "updated_at": "2025-11-30T14:53:55.828227",
     "notes": [
       {
         "note": "Note for processing order",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.618322",
+        "timestamp": "2025-11-30T14:53:55.828221",
         "added_by": "agent"
       }
     ]
@@ -392,13 +248,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.618809",
-    "updated_at": "2026-12-13T20:13:33.619353",
+    "created_at": "2025-11-30T14:53:55.829314",
+    "updated_at": "2025-11-30T14:53:55.841673",
     "notes": [
       {
         "note": "Note for shipped order",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.619350",
+        "timestamp": "2025-11-30T14:53:55.841667",
         "added_by": "agent"
       }
     ]
@@ -416,13 +272,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.619822",
-    "updated_at": "2026-12-13T20:13:33.620337",
+    "created_at": "2025-11-30T14:53:55.842862",
+    "updated_at": "2025-11-30T14:53:55.857213",
     "notes": [
       {
         "note": "Note for delivering order",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.620335",
+        "timestamp": "2025-11-30T14:53:55.857206",
         "added_by": "agent"
       }
     ]
@@ -440,13 +296,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.620794",
-    "updated_at": "2026-12-13T20:13:33.621311",
+    "created_at": "2025-11-30T14:53:55.858433",
+    "updated_at": "2025-11-30T14:53:55.872353",
     "notes": [
       {
         "note": "Note for delivery_soon order",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.621309",
+        "timestamp": "2025-11-30T14:53:55.872348",
         "added_by": "agent"
       }
     ]
@@ -464,13 +320,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.621814",
-    "updated_at": "2026-12-13T20:13:33.622361",
+    "created_at": "2025-11-30T14:53:55.873400",
+    "updated_at": "2025-11-30T14:53:55.886417",
     "notes": [
       {
         "note": "Note for delivered order",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.622358",
+        "timestamp": "2025-11-30T14:53:55.886412",
         "added_by": "agent"
       }
     ]
@@ -488,13 +344,13 @@
       }
     ],
     "estimated_delivery": "2025-12-31",
-    "created_at": "2026-12-13T20:13:33.622856",
-    "updated_at": "2026-12-13T20:13:33.623442",
+    "created_at": "2025-11-30T14:53:55.887507",
+    "updated_at": "2025-11-30T14:53:55.899963",
     "notes": [
       {
         "note": "Note for cancelled order",
         "note_type": "general",
-        "timestamp": "2026-12-13T20:13:33.623439",
+        "timestamp": "2025-11-30T14:53:55.899958",
         "added_by": "agent"
       }
     ]
@@ -512,222 +368,6 @@
       }
     ],
     "tracking_number": "TRACK123456",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_PROCESSING": {
-    "order_id": "TEST_TRACK_PROCESSING",
-    "customer_id": "cust_001",
-    "status": "processing",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_PROCESSING",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_SHIPPED": {
-    "order_id": "TEST_TRACK_SHIPPED",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_SHIPPED",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_DELIVERING": {
-    "order_id": "TEST_TRACK_DELIVERING",
-    "customer_id": "cust_001",
-    "status": "delivering",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_DELIVERING",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_DELIVERY_SOON": {
-    "order_id": "TEST_TRACK_DELIVERY_SOON",
-    "customer_id": "cust_001",
-    "status": "delivery_soon",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_DELIVERY_SOON",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_DELIVERED": {
-    "order_id": "TEST_TRACK_DELIVERED",
-    "customer_id": "cust_001",
-    "status": "delivered",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_DELIVERED",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_CANCELLED": {
-    "order_id": "TEST_TRACK_CANCELLED",
-    "customer_id": "cust_001",
-    "status": "cancelled",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_CANCELLED",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_CARRIER_TEST": {
-    "order_id": "TEST_TRACK_CARRIER_TEST",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_CARRIER_TEST",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_INVALID_CARRIER": {
-    "order_id": "TEST_TRACK_INVALID_CARRIER",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_INVALID_CARRIER",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_LOWERCASE": {
-    "order_id": "TEST_TRACK_LOWERCASE",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_LOWERCASE",
-    "estimated_delivery": "2025-12-31",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_WITH_DATE": {
-    "order_id": "TEST_TRACK_WITH_DATE",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_WITH_DATE",
-    "estimated_delivery": "2025-12-25",
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_NO_DATE": {
-    "order_id": "TEST_TRACK_NO_DATE",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_NO_DATE",
-    "estimated_delivery": null,
-    "order_date": "2025-01-01",
-    "created_at": "2025-01-01T00:00:00",
-    "updated_at": "2025-01-01T00:00:00"
-  },
-  "TEST_TRACK_SUPABASE": {
-    "order_id": "TEST_TRACK_SUPABASE",
-    "customer_id": "cust_001",
-    "status": "shipped",
-    "total": 100.0,
-    "items": [
-      {
-        "name": "Test Item",
-        "quantity": 1,
-        "price": 100.0
-      }
-    ],
-    "tracking_number": "TRACK_SUPABASE",
     "estimated_delivery": "2025-12-31",
     "order_date": "2025-01-01",
     "created_at": "2025-01-01T00:00:00",
@@ -966,5 +606,30 @@
     "order_date": "2025-01-01",
     "created_at": "2025-01-01T00:00:00",
     "updated_at": "2025-01-01T00:00:00"
+  },
+  "10262006": {
+    "order_id": "10262006",
+    "customer_id": "cust_004",
+    "status": "delivery_soon",
+    "total": 300.00,
+    "items": [
+      {
+        "name": "Ryzen 5 9600x",
+        "quantity": 2,
+        "price": 150.00
+      }
+    ],
+    "tracking_number": "TRACK0061026",
+    "estimated_delivery": "2025-11-27",
+    "order_date": "2025-11-20",
+    "created_at": "2025-11-20T00:00:00",
+    "updated_at": "2025-11-30T00:00:00",
+    "notes": [
+      {
+        "note": "User wants a refund.",
+        "timestamp": "2025-11-30T00:00:00",
+        "type": "customer_request"
+      }
+    ]
   }
 }
