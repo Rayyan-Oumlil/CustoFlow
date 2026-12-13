@@ -24,8 +24,8 @@ export default function LoginPage() {
   }, [customerId, router, initFromStorage])
 
   const validateCustomerId = (id: string): boolean => {
-    // Pattern: ^[A-Za-z0-9_-]{1,50}$
-    const pattern = /^[A-Za-z0-9_-]{1,50}$/
+    // Same rule as the API (utils/validation.py) and the chat page: cust_123 or CUST-123
+    const pattern = /^cust[_-][0-9]+$/i
     return pattern.test(id.trim())
   }
 
@@ -39,7 +39,7 @@ export default function LoginPage() {
     }
 
     if (!validateCustomerId(inputCustomerId)) {
-      setError("Invalid Customer ID format. Must be 1-50 characters, alphanumeric with underscores or hyphens (e.g., cust_001, CUST-123)")
+      setError("Customer IDs look like cust_001 or CUST-123.")
       return
     }
 
@@ -80,7 +80,7 @@ export default function LoginPage() {
                   <p className="text-sm text-destructive mt-1">{error}</p>
                 )}
                 <p className="text-xs text-muted-foreground mt-1">
-                  Format: 1-50 characters, alphanumeric + underscores/hyphens (e.g., cust_001, CUST-123)
+                  Format: cust_001 or CUST-123
                 </p>
               </div>
 

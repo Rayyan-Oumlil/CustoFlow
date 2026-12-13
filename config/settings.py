@@ -41,8 +41,8 @@ settings = Settings()
 
 # Validate API key is set
 if not settings.google_api_key:
-    raise ValueError(
-        "GOOGLE_API_KEY environment variable is required. "
-        "Please set it in your .env file or environment."
-    )
+    # Warn instead of failing at import, so tests and tooling work offline.
+    # Any call to Gemini will still fail until the key is set.
+    import warnings
+    warnings.warn("GOOGLE_API_KEY is not set: agent calls to Gemini will fail until it is.")
 
