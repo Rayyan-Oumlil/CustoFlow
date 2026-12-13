@@ -39,15 +39,36 @@ def test_get_conversation_context():
     assert context["user_id"] == "user_1"
 
 
-def test_get_conversation_context_most_recent():
-    """Test getting most recent context when no session_id provided."""
+def test_get_conversation_context_uses_current_request_only():
+    """Without a session_id, only this request's context is returned, never another session's."""
+    from utils.request_context import set_request_context, clear_request_context
     clear_conversation_context()
     set_conversation_context(session_id="session_1", user_id="user_1")
     set_conversation_context(session_id="session_2", user_id="user_2")
-    
+
+    set_request_context("session_1", "user_1", "cust_001")
     context = get_conversation_context()
-    assert context["session_id"] == "session_2"
-    assert context["user_id"] == "user_2"
+    assert context["session_id"] == "session_1"
+    assert context["user_id"] == "user_1"
+
+    clear_request_context()
+    assert get_conversation_context().get("session_id") is None
+
+
+def test_request_context_is_isolated_between_concurrent_tasks():
+    """Two concurrent requests each see only their own session."""
+    import asyncio
+    from utils.request_context import set_request_context, get_request_context
+
+    async def handle(sid):
+        set_request_context(sid, f"user_{sid}", None)
+        await asyncio.sleep(0.01)
+        return get_request_context()["session_id"]
+
+    async def main():
+        return await asyncio.gather(handle("a"), handle("b"))
+
+    assert asyncio.run(main()) == ["a", "b"]
 
 
 def test_get_conversation_context_not_found():
