@@ -6,7 +6,7 @@ import { apiClient } from "@/lib/api-client"
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
 } from "recharts"
-import { MOCK_ANALYTICS, MOCK_DAILY, MOCK_TICKETS } from "@/lib/mock-data"
+import { MOCK_ANALYTICS, MOCK_DAILY, MOCK_TICKETS, demoOr, DEMO_MODE } from "@/lib/mock-data"
 
 const AGENT_COLORS: Record<string, string> = {
   orchestrator: "#c4663f",
@@ -62,9 +62,9 @@ interface DailyRow { day: string; interactions: number; satisfaction: number }
 
 export default function OverviewPage() {
   const router = useRouter()
-  const [analytics, setAnalytics] = useState<Analytics>(MOCK_ANALYTICS)
-  const [daily, setDaily] = useState<DailyRow[]>(MOCK_DAILY)
-  const [tickets, setTickets] = useState<any[]>(MOCK_TICKETS.slice(0, 5))
+  const [analytics, setAnalytics] = useState<Analytics>(demoOr(MOCK_ANALYTICS))
+  const [daily, setDaily] = useState<DailyRow[]>(demoOr(MOCK_DAILY))
+  const [tickets, setTickets] = useState<any[]>(demoOr(MOCK_TICKETS.slice(0, 5)))
   const [agents] = useState([
     { id: "orchestrator", name: "Orchestrator", role: "Router",    share: 100 },
     { id: "faq",          name: "FAQ Agent",    role: "Knowledge", share: 42  },
@@ -138,7 +138,7 @@ export default function OverviewPage() {
       {/* Page header */}
       <div className="ws-phead">
         <div>
-          <div className="ws-h1">Good morning</div>
+          <div className="ws-h1">{(() => { const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening" })()}</div>
           <div className="ws-sub">Here's how support is doing across all agents today.</div>
         </div>
         <div className="ws-chips">
@@ -163,6 +163,7 @@ export default function OverviewPage() {
                 {loading ? <span style={{ opacity: 0.3 }}>—</span> : k.value}
                 {k.unit && <span className="ws-ku">{k.unit}</span>}
               </div>
+{DEMO_MODE && (
               <div className="ws-kr">
                 <span className={`ws-pill ${k.good ? "up" : "dn"}`}>
                   {k.good ? "↑" : "↓"} {k.delta.replace(/[+-]/, "")}
@@ -172,6 +173,7 @@ export default function OverviewPage() {
                   color={k.good ? "var(--ws-pos)" : "var(--ws-neg)"}
                 />
               </div>
+              )}
             </div>
           ))}
         </div>
@@ -239,11 +241,11 @@ export default function OverviewPage() {
                     <div className="ws-an">{a.name}</div>
                     <div className="ws-arole">{a.role}</div>
                     <div className="ws-abar">
-                      <i style={{ width: `${a.share}%`, background: AGENT_COLORS[a.id] }} />
+                      <i style={{ width: `${DEMO_MODE ? a.share : 0}%`, background: AGENT_COLORS[a.id] }} />
                     </div>
                   </div>
                   <div>
-                    <div className="ws-ap ws-num">{a.share}%</div>
+                    <div className="ws-ap ws-num">{DEMO_MODE ? `${a.share}%` : "—"}</div>
                   </div>
                 </div>
               ))}

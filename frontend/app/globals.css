@@ -762,3 +762,8 @@ html[data-mode=dark] { --ws-acc-strong: #b5583a; }  /* >= 4.5:1 with white text 
   .ws-phead { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px 12px; }
   .ws-page table { display: block; overflow-x: auto; }
 }
+
+.ws-demo-badge {
+  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--ws-warnbg); color: var(--foreground); border: 1px solid var(--ws-warn);
+}

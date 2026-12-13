@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { apiClient } from "@/lib/api-client"
-import { MOCK_ANALYTICS, MOCK_DAILY, MOCK_INSIGHTS } from "@/lib/mock-data"
+import { MOCK_ANALYTICS, MOCK_DAILY, MOCK_INSIGHTS, demoOr, DEMO_MODE } from "@/lib/mock-data"
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell,
@@ -45,10 +45,10 @@ function MiniSpark({ data, color }: { data: number[]; color: string }) {
 }
 
 export default function AnalyticsPage() {
-  const [analytics, setAnalytics] = useState<Analytics>(MOCK_ANALYTICS)
-  const [daily, setDaily]         = useState<any[]>(MOCK_DAILY)
+  const [analytics, setAnalytics] = useState<Analytics>(demoOr(MOCK_ANALYTICS))
+  const [daily, setDaily]         = useState<any[]>(demoOr(MOCK_DAILY))
   const [ticketStatus, setTicketStatus] = useState<any[]>([])
-  const [insights, setInsights]   = useState<any>(MOCK_INSIGHTS)
+  const [insights, setInsights]   = useState<any>(demoOr(MOCK_INSIGHTS))
   const [loading, setLoading] = useState(false)
 
   const load = async () => {
@@ -77,7 +77,8 @@ export default function AnalyticsPage() {
     { label: "Open tickets",    value: analytics?.open_tickets, spark: [8,12,9,14,11,13,15], good: false },
   ]
 
-  const sentimentData = [
+  // Sentiment is not stored per message yet, so the split is sample data shown in demo mode only
+  const sentimentData = !DEMO_MODE ? [] : [
     { name: "Positive", value: 62 },
     { name: "Neutral",  value: 27 },
     { name: "Negative", value: 11 },
@@ -105,12 +106,14 @@ export default function AnalyticsPage() {
                 {loading ? <span style={{ opacity: .3 }}>—</span> : (k.value ?? "—")}
                 {k.unit && <span className="ws-ku">{k.unit}</span>}
               </div>
+{DEMO_MODE && (
               <div className="ws-kr">
                 <span className={`ws-pill ${k.good ? "up" : "dn"}`}>
                   {k.good ? "↑ +" : "↓ "}{i % 2 === 0 ? "12%" : "3%"}
                 </span>
                 <MiniSpark data={k.spark} color={k.good ? "var(--ws-pos)" : "var(--ws-neg)"} />
               </div>
+              )}
             </div>
           ))}
         </div>
@@ -176,6 +179,7 @@ export default function AnalyticsPage() {
                 </PieChart>
               </ResponsiveContainer>
               <div className="ws-donut-legend">
+                {!sentimentData.length && <div className="ws-sub">Sentiment isn't recorded per message yet.</div>}
                 {sentimentData.map((d, i) => (
                   <div className="ws-donut-item" key={d.name}>
                     <div className="ws-donut-dot" style={{ background: SENTIMENT_COLORS[i] }} />
@@ -201,9 +205,9 @@ export default function AnalyticsPage() {
                 <div className="ws-barrow" key={a.name}>
                   <div className="ws-barlab">{a.name}</div>
                   <div className="ws-bartrack">
-                    <i style={{ width: `${a.pct}%`, background: a.color }} />
+                    <i style={{ width: `${DEMO_MODE ? a.pct : 0}%`, background: a.color }} />
                   </div>
-                  <div className="ws-barval">{a.pct}%</div>
+                  <div className="ws-barval">{DEMO_MODE ? `${a.pct}%` : "—"}</div>
                 </div>
               ))}
             </div>
@@ -220,7 +224,7 @@ export default function AnalyticsPage() {
                 { v: insights?.total_insights ?? "—", l: "Feedback insights", n: "All agents" },
                 { v: insights?.total_refinements ?? "—", l: "Refinements pending", n: "Order · FAQ" },
                 { v: insights?.total_kb_updates ?? "—", l: "KB update suggestions", n: "Shipping · returns" },
-                { v: loading ? "—" : "28", l: "QA checks today", n: "26 pass · 2 review" },
+                { v: loading || !DEMO_MODE ? "—" : "28", l: "QA checks today", n: DEMO_MODE ? "26 pass · 2 review" : "Not tracked yet" },
               ].map(s => (
                 <div className="ws-lcell" key={s.l}>
                   <div className="ws-lcv">{s.v}</div>
