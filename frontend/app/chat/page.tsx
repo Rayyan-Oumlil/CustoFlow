@@ -5,44 +5,6 @@ import { useRouter } from "next/navigation"
 import { useStore } from "@/lib/store"
 import { apiClient, type Message } from "@/lib/api-client"
 import { cache, CACHE_KEYS } from "@/lib/cache"
-import { MOCK_SESSIONS, MOCK_MESSAGES } from "@/lib/mock-data"
-
-// Generic mock messages shown for any session when backend is empty
-const FALLBACK_MESSAGES = [
-  { id: "f1", role: "user",      content: "Hi, I need help with my recent order.", timestamp: new Date(Date.now() - 15 * 60000).toISOString(), metadata: {} },
-  { id: "f2", role: "assistant", content: "Hello! I'd be happy to help you with your order. Could you share your order ID so I can look it up?", timestamp: new Date(Date.now() - 14 * 60000).toISOString(), metadata: { agent: "order_agent", response_time: 1.4 } },
-  { id: "f3", role: "user",      content: "Sure, it's order_042. I was expecting it yesterday.", timestamp: new Date(Date.now() - 13 * 60000).toISOString(), metadata: {} },
-  { id: "f4", role: "assistant", content: "I can see order_042 is currently in transit. It shows a slight delay due to high carrier volume in your area — the updated estimated delivery is today by 8 PM. Would you like me to set up a delivery notification for you?", timestamp: new Date(Date.now() - 12 * 60000).toISOString(), metadata: { agent: "order_agent", response_time: 2.1 } },
-]
-
-// Mock conversations that always show up regardless of customer ID
-const MOCK_CONVOS = [
-  { session_id: "mock_conv_001", name: "Order delivery issue", message_count: 4, created_at: new Date(Date.now() - 15 * 60000).toISOString(), is_active: true },
-  { session_id: "mock_conv_002", name: "Return policy question", message_count: 3, created_at: new Date(Date.now() - 2 * 3600000).toISOString(), is_active: true },
-  { session_id: "mock_conv_003", name: "Refund status follow-up", message_count: 6, created_at: new Date(Date.now() - 4 * 3600000).toISOString(), is_active: true },
-  { session_id: "mock_conv_004", name: "Wrong item received", message_count: 5, created_at: new Date(Date.now() - 1 * 24 * 3600000).toISOString(), is_active: false },
-]
-
-const MOCK_CONV_MESSAGES: Record<string, any[]> = {
-  mock_conv_001: FALLBACK_MESSAGES,
-  mock_conv_002: [
-    { id: "m1", role: "user",      content: "What's your return window for unworn items?", timestamp: new Date(Date.now() - 2 * 3600000).toISOString(), metadata: {} },
-    { id: "m2", role: "assistant", content: "Unworn items with original tags can be returned within 30 days for a full refund, or within 60 days for store credit. Would you like to start a return?", timestamp: new Date(Date.now() - 2 * 3600000 + 60000).toISOString(), metadata: { agent: "faq_agent", response_time: 1.1 } },
-    { id: "m3", role: "user",      content: "No thanks, just checking. Thanks!", timestamp: new Date(Date.now() - 2 * 3600000 + 120000).toISOString(), metadata: {} },
-  ],
-  mock_conv_003: [
-    { id: "n1", role: "user",      content: "It's been 9 days and my $129 refund still hasn't shown up.", timestamp: new Date(Date.now() - 4 * 3600000).toISOString(), metadata: {} },
-    { id: "n2", role: "assistant", content: "I'm sorry about the delay! I can see the refund was approved on June 1st. Bank processing can take 5–10 business days. It should appear by June 7th at the latest.", timestamp: new Date(Date.now() - 4 * 3600000 + 90000).toISOString(), metadata: { agent: "escalation_agent", response_time: 2.3 } },
-    { id: "n3", role: "user",      content: "Okay thanks, I'll wait a couple more days.", timestamp: new Date(Date.now() - 4 * 3600000 + 180000).toISOString(), metadata: {} },
-    { id: "n4", role: "assistant", content: "Of course! I've also added a note to your account so our team can prioritize this if it hasn't arrived by then. Is there anything else I can help with?", timestamp: new Date(Date.now() - 4 * 3600000 + 240000).toISOString(), metadata: { agent: "escalation_agent", response_time: 1.7 } },
-  ],
-  mock_conv_004: [
-    { id: "o1", role: "user",      content: "I ordered a large but received a medium. This is the third time this has happened.", timestamp: new Date(Date.now() - 24 * 3600000).toISOString(), metadata: {} },
-    { id: "o2", role: "assistant", content: "I sincerely apologize — three fulfillment errors is unacceptable. I've flagged your account and I'm shipping the correct large immediately via express. The return label for the medium is already in your email.", timestamp: new Date(Date.now() - 24 * 3600000 + 120000).toISOString(), metadata: { agent: "escalation_agent", response_time: 2.8 } },
-    { id: "o3", role: "user",      content: "Thank you. I appreciate the fast response.", timestamp: new Date(Date.now() - 24 * 3600000 + 300000).toISOString(), metadata: {} },
-  ],
-}
-
 const AGENT_COLORS: Record<string, string> = {
   orchestrator: "#c4663f",
   faq_agent:    "#4f8a5b",
@@ -136,6 +98,8 @@ export default function ChatPage() {
   const [feedbackGiven, setFeedbackGiven] = useState<Set<string>>(new Set())
   const [resolved, setResolved] = useState<Set<string>>(new Set())
   const [toast, setToast] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [failed, setFailed] = useState<Record<string, string>>({})
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const sendingRef = useRef(false)
   const router = useRouter()
@@ -149,14 +113,9 @@ export default function ChatPage() {
       setLoading(true)
       try {
         const url = customerId ? `/sessions/by-customer/${encodeURIComponent(customerId)}` : `/sessions/${userId}`
-        const data = await apiClient.get<any>(url).catch(() => null)
-        let arr: any[] = Array.isArray(data) ? data : data?.sessions ?? []
-        // Always use mock convos when backend has no sessions
-        if (!arr.length) {
-          setConversations(MOCK_CONVOS)
-          setSessionId(MOCK_CONVOS[0].session_id)
-          return
-        }
+        setLoadError(null)
+        const data = await apiClient.get<any>(url)
+        const arr: any[] = Array.isArray(data) ? data : data?.sessions ?? []
         const convos: Conversation[] = arr
           .filter((s: any) => !s.customer_id || s.customer_id.toLowerCase() === customerId.toLowerCase())
           .map((s: any) => ({
@@ -166,10 +125,11 @@ export default function ChatPage() {
             created_at: s.created_at,
             is_active: s.is_active !== false,
           }))
-        const finalConvos = convos.length ? convos : MOCK_CONVOS
-        setConversations(finalConvos)
-        if (!sessionId && finalConvos.length > 0) setSessionId(finalConvos[0].session_id)
-      } catch { /* ignore */ } finally { setLoading(false) }
+        setConversations(convos)
+        if (!sessionId && convos.length > 0) setSessionId(convos[0].session_id)
+      } catch {
+        setLoadError("We couldn't load your conversations. Check your connection and try again.")
+      } finally { setLoading(false) }
     }
     load()
   }, [userId, customerId]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -194,10 +154,8 @@ export default function ChatPage() {
   const fetchMessages = useCallback(async (merge = false) => {
     if (!userId || !sessionId) return
     try {
-      const data = await apiClient.get<any>(`/history/${userId}?session_id=${sessionId}`).catch(() => null)
-      const realMsgs = data ? (Array.isArray(data) ? data : data?.history ?? []) : []
-      const mockFallback = MOCK_CONV_MESSAGES[sessionId] ?? MOCK_MESSAGES[sessionId] ?? FALLBACK_MESSAGES
-      const arr: any[] = realMsgs.length ? realMsgs : mockFallback
+      const data = await apiClient.get<any>(`/history/${encodeURIComponent(userId)}?session_id=${encodeURIComponent(sessionId)}`, { retries: 0 })
+      const arr: any[] = Array.isArray(data) ? data : data?.history ?? []
       const serverMsgs: Message[] = arr.map((m: any, i: number) => {
         const isHuman = m.metadata?.is_human_agent || m.metadata?.agent_used === "human_agent" || m.agent_used === "human_agent"
         return {
@@ -209,7 +167,8 @@ export default function ChatPage() {
           timestamp: m.timestamp || m.created_at,
         }
       })
-      setMessages(prev => dedup(merge ? [...prev.filter(p => Date.now() - new Date(p.timestamp).getTime() < 2000), ...serverMsgs] : serverMsgs))
+      // Keep local messages (unsent, failed, or just sent) that the server doesn't know about yet
+      setMessages(prev => dedup(merge ? [...prev.filter(p => p.id?.startsWith("user_") || p.id?.startsWith("assistant_")), ...serverMsgs] : serverMsgs))
     } catch { /* ignore */ }
   }, [userId, sessionId, dedup])
 
@@ -230,12 +189,12 @@ export default function ChatPage() {
     setTimeout(() => setToast(null), 2500)
   }
 
-  const createNewConversation = async () => {
-    if (!userId || !customerId) return
+  const createNewConversation = async (): Promise<string | null> => {
+    if (!userId || !customerId) return null
     try {
       const data = await apiClient.post<any>("/sessions/create", { user_id: userId, customer_id: customerId })
       const sid = data?.session_id as string
-      if (!sid) return
+      if (!sid) return null
       const newConv: Conversation = {
         session_id: sid,
         name: data?.metadata?.name || `Session ${sid.slice(-8)}`,
@@ -245,33 +204,53 @@ export default function ChatPage() {
       setConversations(prev => [newConv, ...prev])
       setSessionId(sid)
       setMessages([])
-    } catch { /* ignore */ }
+      return sid
+    } catch {
+      showToast("Couldn't start a new conversation. Try again.")
+      return null
+    }
+  }
+
+  const deliver = async (sid: string, text: string, localId: string) => {
+    setSending(true)
+    sendingRef.current = true
+    setFailed(prev => { const n = { ...prev }; delete n[localId]; return n })
+    try {
+      const res = await apiClient.post<any>(
+        "/chat",
+        { user_id: userId, session_id: sid, message: text, customer_id: customerId || undefined },
+        { retries: 0 },
+      )
+      if (res?.response) {
+        setMessages(prev => dedup([...prev, {
+          id: `assistant_${Date.now()}`, role: "assistant", content: res.response,
+          agent_used: res.agent_used, response_time: res.response_time, timestamp: new Date().toISOString(),
+        }]))
+        if (res.agent_used === "system") setIsSessionClosed(true)
+      }
+    } catch (err: any) {
+      const msg = String(err?.message || "")
+      setFailed(prev => ({ ...prev, [localId]: msg.includes("429") ? "You're sending messages too fast. Wait a moment, then retry." : "Not sent. Check your connection and retry." }))
+    } finally {
+      sendingRef.current = false
+      setSending(false)
+    }
   }
 
   const sendMessage = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!input.trim() || sending || isSessionClosed) return
-    if (!sessionId && userId && customerId) { await createNewConversation(); return }
-    if (!sessionId) return
-
+    let sid = sessionId
+    if (!sid && userId && customerId) sid = await createNewConversation()
+    if (!sid) return
     const text = input.trim()
     setInput("")
-    setSending(true)
-    sendingRef.current = true
-
-    const optimisticId = `user_${Date.now()}`
-    setMessages(prev => [...prev, { id: optimisticId, role: "user", content: text, timestamp: new Date().toISOString() }])
-
-    try {
-      await apiClient.post("/chat", { user_id: userId, session_id: sessionId, message: text, customer_id: customerId || undefined })
-      setTimeout(() => { sendingRef.current = false; fetchMessages(true) }, 1200)
-    } catch (err: any) {
-      setMessages(prev => dedup([...prev, { id: `error_${Date.now()}`, role: "assistant", content: `Error: ${err.message || "Failed to send"}`, timestamp: new Date().toISOString() }]))
-      sendingRef.current = false
-    } finally {
-      setSending(false)
-    }
+    const localId = `user_${Date.now()}`
+    setMessages(prev => [...prev, { id: localId, role: "user", content: text, timestamp: new Date().toISOString() }])
+    await deliver(sid, text, localId)
   }
+
+  const retrySend = (m: Message) => { if (sessionId && !sending) deliver(sessionId, m.content, m.id) }
 
   const resolveConversation = () => {
     if (!sessionId) return
@@ -319,6 +298,7 @@ export default function ChatPage() {
               <button
                 onClick={handleLogout}
                 title="Log out"
+                aria-label="Log out"
                 style={{
                   background: "var(--ws-soft)", color: "var(--ws-dim)", border: "1px solid var(--ws-line)",
                   borderRadius: 9, padding: "6px 10px", fontSize: 12, cursor: "pointer", fontFamily: "inherit",
@@ -329,27 +309,32 @@ export default function ChatPage() {
             </div>
           </div>
           <div className="ws-sub" style={{ marginTop: 6 }}>{customerId}</div>
-          <div className="ws-ctabs" style={{ marginTop: 13 }}>
+          <div className="ws-ctabs" role="tablist" aria-label="Filter conversations" style={{ marginTop: 13 }}>
             {(["all", "open", "waiting"] as const).map(t => (
-              <a key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
+              <button type="button" role="tab" aria-selected={tab === t} key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
                 {t.charAt(0).toUpperCase() + t.slice(1)}
-              </a>
+              </button>
             ))}
           </div>
         </div>
 
         <div className="ws-convs">
-          {loading && <div style={{ padding: 20, textAlign: "center", color: "var(--ws-mut)", fontSize: 13 }}>Loading…</div>}
-          {!loading && filteredConvs.length === 0 && (
+          {loading && <div role="status" style={{ padding: 20, textAlign: "center", color: "var(--ws-mut)", fontSize: 13 }}>Loading conversations…</div>}
+          {!loading && loadError && (
+            <div role="alert" className="ws-inline-error">{loadError}</div>
+          )}
+          {!loading && !loadError && filteredConvs.length === 0 && (
             <div style={{ padding: 20, textAlign: "center", color: "var(--ws-mut)", fontSize: 13 }}>
-              No conversations yet
+              No conversations yet. Press New to start one.
             </div>
           )}
           {filteredConvs.map(c => (
-            <div
+            <button
+              type="button"
               key={c.session_id}
               className={`ws-citem ${sessionId === c.session_id ? "on" : ""}`}
-              onClick={() => setSessionId(c.session_id)}
+              aria-current={sessionId === c.session_id ? "true" : undefined}
+              onClick={() => { setSessionId(c.session_id); setIsSessionClosed(c.is_active === false) }}
             >
               <div className="ws-cav" style={{ background: AGENT_COLORS.orchestrator }}>
                 {(c.name || "S")[0].toUpperCase()}
@@ -365,7 +350,7 @@ export default function ChatPage() {
                   <div className="ws-cunread">{Math.min(c.message_count, 9)}</div>
                 )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -412,11 +397,16 @@ export default function ChatPage() {
               </div>
             )}
 
-            <div className="ws-msgs">
+            <div className="ws-msgs" role="log" aria-live="polite" aria-label="Messages">
               {messages.length === 0 && !sending && (
                 <div className="ws-emptypane">
                   <div className="ws-emptyic">✉</div>
-                  <div className="ws-emptyt">Start the conversation</div>
+                  <div className="ws-emptyt">How can we help?</div>
+                  <div className="ws-starters">
+                    {["Where is my order?", "What is your return policy?", "I'd like to talk to a person"].map(q => (
+                      <button type="button" key={q} className="ws-starter" onClick={() => setInput(q)}>{q}</button>
+                    ))}
+                  </div>
                 </div>
               )}
               {messages.map((msg) => {
@@ -446,15 +436,21 @@ export default function ChatPage() {
                         {msg.response_time && <span>{msg.response_time.toFixed(1)}s</span>}
                       </div>
                     )}
-                    <div className="ws-mt">{new Date(msg.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
+                    {failed[msg.id] ? (
+                      <div className="ws-failed" role="alert">
+                        {failed[msg.id]} <button type="button" onClick={() => retrySend(msg)}>Retry</button>
+                      </div>
+                    ) : (
+                      <div className="ws-mt">{new Date(msg.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
+                    )}
                   </div>
                 )
               })}
               {sending && (
-                <div className="ws-msg agent">
-                  <div className="ws-bub" style={{ display: "flex", gap: 5, alignItems: "center", padding: "12px 18px" }}>
+                <div className="ws-msg agent" role="status" aria-label="Assistant is typing">
+                  <div className="ws-bub ws-typing" style={{ display: "flex", gap: 5, alignItems: "center", padding: "12px 18px" }}>
                     {[0, 150, 300].map(delay => (
-                      <div key={delay} style={{ width: 6, height: 6, borderRadius: "50%", background: "rgba(255,255,255,.7)", animation: `bounce 1s ${delay}ms infinite` }} />
+                      <div key={delay} style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--ws-dim)", animation: `bounce 1s ${delay}ms infinite` }} />
                     ))}
                   </div>
                 </div>
@@ -466,15 +462,17 @@ export default function ChatPage() {
             <div className="ws-composer">
               <textarea
                 className="ws-cinput"
+                aria-label="Message"
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(e as any) } }}
                 placeholder={isSessionClosed || isResolved ? "This conversation is closed" : "Type your message… (Enter to send)"}
-                disabled={sending || isSessionClosed || isResolved}
+                disabled={isSessionClosed || isResolved}
                 rows={1}
               />
               <button
                 className="ws-send"
+                aria-label="Send message"
                 onClick={sendMessage}
                 disabled={sending || !input.trim() || isSessionClosed || isResolved}
               >
@@ -522,13 +520,13 @@ export default function ChatPage() {
             { icon: "↩", title: "Start return", meta: "Initiate return flow" },
             { icon: "🎫", title: "Escalate to human", meta: "Create support ticket" },
           ].map(s => (
-            <div className="ws-sugg" key={s.title}>
+            <button type="button" className="ws-sugg" key={s.title} onClick={() => setInput(s.title === "Check order status" ? "Where is my order?" : s.title === "Start return" ? "I'd like to start a return." : "I'd like to talk to a person.")}>
               <div className="ws-suggi">{s.icon}</div>
               <div>
                 <div className="ws-suggt">{s.title}</div>
                 <div className="ws-suggm">{s.meta}</div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>

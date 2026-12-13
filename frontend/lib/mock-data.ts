@@ -155,3 +155,20 @@ export const MOCK_KB_UPDATES = MOCK_INSIGHTS.kb_updates.map(u => ({
   created_at: u.created_at,
   agent_name: "faq_agent",
 }))
+
+// ── Demo mode ─────────────────────────────────────────────────────
+// Mock data is shown only when NEXT_PUBLIC_DEMO_MODE=true (e.g. the public demo).
+// Otherwise dashboards start empty and show real API data only, so operators never
+// mistake invented numbers for live ones.
+export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true"
+
+const zeroed = (v: any): any =>
+  typeof v === "number" ? 0
+  : Array.isArray(v) ? []
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, zeroed(x)]))
+  : v
+
+/** Mock value in demo mode; otherwise an empty value of the same shape. */
+export function demoOr<T>(mock: T): T {
+  return DEMO_MODE ? mock : (zeroed(mock) as T)
+}

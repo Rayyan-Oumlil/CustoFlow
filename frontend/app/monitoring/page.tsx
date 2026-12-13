@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { apiClient } from "@/lib/api-client"
-import { MOCK_ACTIVE_SESSIONS } from "@/lib/mock-data"
+import { MOCK_ACTIVE_SESSIONS, demoOr, DEMO_MODE } from "@/lib/mock-data"
 
 const AGENT_COLORS: Record<string, string> = {
   orchestrator:     "#c4663f",
@@ -28,7 +28,7 @@ function formatAge(iso: string): string {
 }
 
 export default function MonitoringPage() {
-  const [sessions, setSessions] = useState<any[]>(MOCK_ACTIVE_SESSIONS)
+  const [sessions, setSessions] = useState<any[]>(demoOr(MOCK_ACTIVE_SESSIONS))
   const [metrics, setMetrics]   = useState<any>({})
   const [loading, setLoading]   = useState(false)
   const [sending, setSending]   = useState<Record<string, boolean>>({})
@@ -106,9 +106,9 @@ export default function MonitoringPage() {
               </div>
               <div className={`ws-agstat ${ag.status}`}>{ag.status}</div>
             </div>
-            <div className="ws-agmetric"><span>Uptime</span><b>99.9%</b></div>
-            <div className="ws-agmetric"><span>Accuracy</span><b>{ag.id === "escalation_agent" ? "90" : ag.id === "sentiment_agent" ? "88" : "93"}%</b></div>
-            <div className="ws-agmetric"><span>Latency</span><b>{ag.id === "order_agent" ? "2.3" : ag.id === "faq_agent" ? "1.1" : "0.6"}s</b></div>
+            {DEMO_MODE && <div className="ws-agmetric"><span>Uptime</span><b>99.9%</b></div>}
+            {DEMO_MODE && <div className="ws-agmetric"><span>Accuracy</span><b>{ag.id === "escalation_agent" ? "90" : ag.id === "sentiment_agent" ? "88" : "93"}%</b></div>}
+            {DEMO_MODE && <div className="ws-agmetric"><span>Latency</span><b>{ag.id === "order_agent" ? "2.3" : ag.id === "faq_agent" ? "1.1" : "0.6"}s</b></div>}
           </div>
         ))}
       </div>

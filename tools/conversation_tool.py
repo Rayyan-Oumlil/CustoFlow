@@ -42,10 +42,9 @@ def get_conversation_context(session_id: Optional[str] = None) -> Dict:
     if session_id:
         key = f"session_{session_id}"
         return _conversation_contexts.get(key, {})
-    # Return most recent context
-    if _conversation_contexts:
-        return list(_conversation_contexts.values())[-1]
-    return {}
+    # This request's own context (never the most recent other session)
+    from utils.request_context import get_request_context
+    return get_request_context()
 
 
 def clear_conversation_context():

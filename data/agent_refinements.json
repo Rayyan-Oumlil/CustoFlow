@@ -1,6 +1,87 @@
 {
   "order_agent": {
-    "refinements": [],
-    "last_updated": null
+    "refinements": [
+      {
+        "id": "refinement_1",
+        "timestamp": "2026-12-13T20:01:24.334619",
+        "source_feedback_id": "feedback_1_1797192084",
+        "issue": "incorrect",
+        "customer_feedback": "The agent gave incorrect information about my order",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_2",
+        "timestamp": "2026-12-13T20:01:26.340054",
+        "source_feedback_id": "feedback_2_1797192086",
+        "issue": "incorrect",
+        "customer_feedback": "The agent was slow and gave wrong information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_3",
+        "timestamp": "2026-12-13T20:01:34.353649",
+        "source_feedback_id": "feedback_5_1797192094",
+        "issue": "incorrect",
+        "customer_feedback": "Test feedback 0: incorrect information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_4",
+        "timestamp": "2026-12-13T20:01:35.356047",
+        "source_feedback_id": "feedback_7_1797192095",
+        "issue": "incorrect",
+        "customer_feedback": "Test feedback 2: incorrect information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_5",
+        "timestamp": "2026-12-13T20:05:03.867594",
+        "source_feedback_id": "feedback_8_1797192303",
+        "issue": "incorrect",
+        "customer_feedback": "The agent gave incorrect information about my order",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_6",
+        "timestamp": "2026-12-13T20:05:05.870971",
+        "source_feedback_id": "feedback_9_1797192305",
+        "issue": "incorrect",
+        "customer_feedback": "The agent was slow and gave wrong information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_7",
+        "timestamp": "2026-12-13T20:05:13.885811",
+        "source_feedback_id": "feedback_12_1797192313",
+        "issue": "incorrect",
+        "customer_feedback": "Test feedback 0: incorrect information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_8",
+        "timestamp": "2026-12-13T20:05:14.891507",
+        "source_feedback_id": "feedback_14_1797192314",
+        "issue": "incorrect",
+        "customer_feedback": "Test feedback 2: incorrect information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      }
+    ],
+    "last_updated": "2026-12-13T20:05:14.891571"
   }
 }
