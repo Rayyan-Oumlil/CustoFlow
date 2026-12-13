@@ -16,8 +16,8 @@ os.environ["GOOGLE_API_KEY"] = settings.google_api_key
 
 # Configure retry options for reliability
 retry_config = types.HttpRetryOptions(
-    attempts=5,  # Maximum retry attempts
-    exp_base=7,  # Delay multiplier
+    attempts=3,  # Must fit inside the API's 30 s timeout
+    exp_base=2,  # 1 s, 2 s, 4 s: base 7 (1, 7, 49 s) overran the 30 s request timeout
     initial_delay=1,
     http_status_codes=[429, 500, 503, 504],  # Retry on these HTTP errors
 )

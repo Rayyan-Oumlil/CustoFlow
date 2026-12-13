@@ -80,8 +80,48 @@
         "rating": 2,
         "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
         "status": "pending"
+      },
+      {
+        "id": "refinement_9",
+        "timestamp": "2026-12-13T20:13:16.123915",
+        "source_feedback_id": "feedback_15_1797192796",
+        "issue": "incorrect",
+        "customer_feedback": "The agent gave incorrect information about my order",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_10",
+        "timestamp": "2026-12-13T20:13:18.130493",
+        "source_feedback_id": "feedback_16_1797192798",
+        "issue": "incorrect",
+        "customer_feedback": "The agent was slow and gave wrong information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_11",
+        "timestamp": "2026-12-13T20:13:26.146484",
+        "source_feedback_id": "feedback_19_1797192806",
+        "issue": "incorrect",
+        "customer_feedback": "Test feedback 0: incorrect information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
+      },
+      {
+        "id": "refinement_12",
+        "timestamp": "2026-12-13T20:13:27.151945",
+        "source_feedback_id": "feedback_21_1797192807",
+        "issue": "incorrect",
+        "customer_feedback": "Test feedback 2: incorrect information",
+        "rating": 2,
+        "suggested_improvement": "Review and verify the accuracy of responses. Double-check facts before providing answers.",
+        "status": "pending"
       }
     ],
-    "last_updated": "2026-12-13T20:05:14.891571"
+    "last_updated": "2026-12-13T20:13:27.151982"
   }
 }

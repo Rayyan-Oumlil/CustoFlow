@@ -86,5 +86,49 @@
     "conversation_context": {},
     "status": "pending",
     "priority": "medium"
+  },
+  {
+    "id": "kb_suggestion_9_1797192796",
+    "timestamp": "2026-12-13T20:13:16.122784",
+    "source_feedback_id": "feedback_15_1797192796",
+    "suggestion_type": "update",
+    "reason": "incorrect",
+    "customer_comment": "The agent gave incorrect information about my order",
+    "conversation_context": {},
+    "status": "pending",
+    "priority": "medium"
+  },
+  {
+    "id": "kb_suggestion_10_1797192798",
+    "timestamp": "2026-12-13T20:13:18.129370",
+    "source_feedback_id": "feedback_16_1797192798",
+    "suggestion_type": "update",
+    "reason": "incorrect",
+    "customer_comment": "The agent was slow and gave wrong information",
+    "conversation_context": {},
+    "status": "pending",
+    "priority": "medium"
+  },
+  {
+    "id": "kb_suggestion_11_1797192806",
+    "timestamp": "2026-12-13T20:13:26.145247",
+    "source_feedback_id": "feedback_19_1797192806",
+    "suggestion_type": "update",
+    "reason": "incorrect",
+    "customer_comment": "Test feedback 0: incorrect information",
+    "conversation_context": {},
+    "status": "pending",
+    "priority": "medium"
+  },
+  {
+    "id": "kb_suggestion_12_1797192807",
+    "timestamp": "2026-12-13T20:13:27.150740",
+    "source_feedback_id": "feedback_21_1797192807",
+    "suggestion_type": "update",
+    "reason": "incorrect",
+    "customer_comment": "Test feedback 2: incorrect information",
+    "conversation_context": {},
+    "status": "pending",
+    "priority": "medium"
   }
 ]
