@@ -90,7 +90,7 @@ flowchart TD
 - **Analytics & Observability**: Real-time metrics dashboard and comprehensive logging
 - **Self-Improving System**: Automatic agent refinement from feedback and A/B testing
 - **Modern Web Dashboard**: React/Next.js with real-time updates and CRUD operations
-- **Security & Performance**: Input validation, rate limiting, caching, and adaptive polling
+- **Security & Performance**: Input validation, rate limiting, caching, per-request isolation, optional admin key (`ADMIN_API_KEY`)
 
 ## Quick Start
 
@@ -167,6 +167,18 @@ python -m api.server
 ```
 
 API docs at `http://localhost:8000/docs`
+
+### Environment options
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `SESSION_DB_URL` | local SQLite file `data/adk_sessions.db` | Where conversation sessions are stored. `memory` = in-memory only. |
+| `ADMIN_API_KEY` | unset (open) | When set, operator endpoints require an `X-Admin-Key` header. |
+| `CORS_ORIGINS` | `*` | Comma-separated list of allowed frontend origins. |
+| `NEXT_PUBLIC_DEMO_MODE` | `false` | Frontend: show sample data on dashboards (public demo). |
+| `NEXT_PUBLIC_ADMIN_KEY` | unset | Frontend operator builds only; never set on a public deploy. |
+
+Vercel production deploys from `main` are turned off in `frontend/vercel.json`.
 
 ## Project Structure
 

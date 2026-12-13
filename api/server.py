@@ -1727,15 +1727,6 @@ async def rename_session(session_id: str, request: RenameSessionRequest):
     }
 
 
-@app.get("/sessions/{session_id}/metadata")
-async def get_session_metadata(session_id: str):
-    """Get metadata for a specific session."""
-    metadata = session_metadata.get_session(session_id)
-    if not metadata:
-        raise HTTPException(status_code=404, detail=f"Session {session_id} not found")
-    return metadata
-
-
 @app.delete("/sessions/{session_id}", dependencies=[Depends(require_admin)])
 async def delete_session(session_id: str):
     """
