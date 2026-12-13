@@ -76,3 +76,6 @@ yarn-error.log*
 out/
 dist/
 build/
+
+# Local ADK session database
+data/*.db
