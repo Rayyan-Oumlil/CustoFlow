@@ -145,6 +145,16 @@ export default function MonitoringPage() {
                           {s.customer_id || s.user_id || "unknown"}
                         </span>
                         {s.name && <span style={{ color: "var(--ws-dim)" }}>· {s.name}</span>}
+                        {s.needs_human && (
+                          <span title="Repeated frustration or an urgent message" style={{ fontSize: 10.5, fontWeight: 700, padding: "2px 7px", borderRadius: 99, background: "var(--ws-acc-strong)", color: "#fff" }}>
+                            Needs human
+                          </span>
+                        )}
+                        {s.sentiment && (
+                          <span title={`Last message: ${s.sentiment}, urgency ${s.urgency ?? "low"}`} style={{ fontSize: 10.5, fontWeight: 600, padding: "2px 7px", borderRadius: 99, border: "1px solid var(--ws-line)", color: s.sentiment === "negative" ? "var(--ws-acc-strong)" : "var(--ws-dim)" }}>
+                            {s.sentiment}{s.urgency && s.urgency !== "low" ? ` · ${s.urgency} urgency` : ""}
+                          </span>
+                        )}
                       </div>
                       <div style={{ fontSize: 12, color: "var(--ws-dim)", marginTop: 3 }}>
                         {s.message_count || 0} messages · session {s.session_id?.slice(-8)}

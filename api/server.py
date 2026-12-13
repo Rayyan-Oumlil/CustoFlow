@@ -329,6 +329,13 @@ async def chat(request: ChatRequest, http_request: Request):
         
         # Update message count in metadata
         session_metadata.increment_message_count(session_id)
+
+        # Local sentiment/urgency triage for operators (no API call)
+        try:
+            from utils import sentiment_signals
+            sentiment_signals.record(session_id, sanitized_message)
+        except Exception as e:
+            logger.debug(f"Sentiment signal skipped: {e}")
         
         # Increment metrics
         metrics.increment("messages_received")
@@ -1525,6 +1532,18 @@ async def get_history(user_id: str, limit: Optional[int] = 50, session_id: Optio
 # IMPORTANT: Specific routes must be defined BEFORE generic routes
 # Order matters in FastAPI - more specific routes first
 
+_URGENCY_RANK = {"high": 2, "medium": 1, "low": 0}
+
+
+def _with_signals(sessions):
+    """Attach the latest sentiment signal to each session; most urgent first."""
+    from utils import sentiment_signals
+    signals = sentiment_signals.all_signals()
+    merged = [{**s, **(signals.get(s.get("session_id")) or {})} for s in sessions]
+    merged.sort(key=lambda s: (bool(s.get("needs_human")), _URGENCY_RANK.get(s.get("urgency"), 0)), reverse=True)
+    return merged
+
+
 @app.get("/sessions/all/active", dependencies=[Depends(require_admin)])
 async def get_all_active_sessions():
     """Get all active sessions for human agent monitoring."""
@@ -1542,7 +1561,7 @@ async def get_all_active_sessions():
                 result = supabase.table("sessions").select("*").eq("is_active", True).order("updated_at", desc=True).execute()
                 sessions = result.data or []
                 logger.info(f"Retrieved {len(sessions)} active sessions from Supabase")
-                return sessions
+                return _with_signals(sessions)
         
         # Fallback to in-memory metadata
         all_sessions = dict(session_metadata._metadata)
@@ -1552,7 +1571,7 @@ async def get_all_active_sessions():
             if metadata.get("is_active", True)
         ]
         logger.info(f"Retrieved {len(active_sessions)} active sessions from in-memory metadata")
-        return active_sessions
+        return _with_signals(active_sessions)
     except Exception as e:
         logger.error(f"Error getting active sessions: {e}")
         return []

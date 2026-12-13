@@ -69,3 +69,4 @@ build/
 
 # Local session database
 data/*.db
+data/session_signals.json
