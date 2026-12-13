@@ -136,16 +136,13 @@ def create_ticket(issue: str, customer_id: Optional[str] = None, priority: str =
         ctx = {}
         if not session_id or not user_id:
             # Try to get context - this is set by API server before calling the agent
-            with _context_lock:
-                if _ticket_contexts:
-                    # Get the most recent context (last item in dict)
-                    last_key = list(_ticket_contexts.keys())[-1]
-                    ctx = _ticket_contexts[last_key]
-                    # Use context values if we don't have them
-                    if not session_id and ctx.get("session_id"):
-                        session_id = ctx["session_id"]
-                    if not user_id and ctx.get("user_id"):
-                        user_id = ctx["user_id"]
+            # This request's own context only; never fall back to another session's
+            from utils.request_context import get_request_context
+            ctx = get_request_context()
+            if not session_id and ctx.get("session_id"):
+                session_id = ctx["session_id"]
+            if not user_id and ctx.get("user_id"):
+                user_id = ctx["user_id"]
 
         # Method 3: From conversation history (find most recent session)
         # This is the most reliable method - get session_id from the most recent message
@@ -484,7 +481,10 @@ def get_ticket_context(request_id: Optional[str] = None, session_id: Optional[st
     Returns:
         Dict with session_id and user_id, or empty dict
     """
-    key = request_id or session_id or "default"
+    if not request_id and not session_id:
+        from utils.request_context import get_request_context
+        return get_request_context()
+    key = request_id or session_id
     with _context_lock:
         return _ticket_contexts.get(key, {})
 

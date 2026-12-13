@@ -199,28 +199,10 @@ async def chat(request: ChatRequest, http_request: Request):
         else:
             session_id = request.session_id
         
-        # Check if message contains a customer_id and extract it
-        # Look for patterns like "customer_id: cust_001", "mon customer id est cust_001", "cust_001", etc.
-        import re
+        # Identity comes only from the request (set at login), never from message text:
+        # parsing "cust_002" out of a message let anyone switch to another customer's data.
         customer_id_from_message = None
-        customer_id_patterns = [
-            r'customer[_\s-]?id[:\s]+([A-Za-z0-9_-]+)',
-            r'customer[_\s-]?id[:\s]+([A-Za-z0-9_-]+)',
-            r'cust[_\s-]?id[:\s]+([A-Za-z0-9_-]+)',
-            r'^([A-Za-z0-9_-]{1,50})$',  # Standalone customer ID
-            r'\b(cust_[0-9]+)\b',  # cust_001 format
-            r'\b(CUST-[0-9]+)\b',  # CUST-123 format
-        ]
-        for pattern in customer_id_patterns:
-            match = re.search(pattern, sanitized_message, re.IGNORECASE)
-            if match:
-                potential_id = match.group(1) if match.groups() else match.group(0)
-                # Validate it looks like a customer ID
-                is_valid, _ = validate_customer_id(potential_id)
-                if is_valid:
-                    customer_id_from_message = potential_id
-                    break
-        
+
         # Determine initial customer_id before creating session
         # Priority: 1) customer_id from request, 2) existing context, 3) user_id as default
         from tools.order_tool import get_order_context
@@ -370,6 +352,8 @@ async def chat(request: ChatRequest, http_request: Request):
         # Set context for conversation tools (so they can access session_id and user_id)
         from tools.conversation_tool import set_conversation_context, clear_conversation_context
         set_conversation_context(session_id=session_id, user_id=request.user_id)
+        from utils.request_context import set_request_context
+        set_request_context(session_id, request.user_id, request.customer_id or existing_customer_id or initial_customer_id)
         logger.info(f"Set conversation context: session_id={session_id}, user_id={request.user_id}")
         
         # Set customer_id context for order tools
@@ -738,9 +722,10 @@ async def chat(request: ChatRequest, http_request: Request):
                 response_text = "I apologize, but I couldn't generate a response. Please try rephrasing your question."
         finally:
             # Clear context after processing
-            clear_ticket_context()
-            from tools.conversation_tool import clear_conversation_context
-            clear_conversation_context()
+            # Clear only this request's context (the old global clear wiped other users' contexts too)
+            clear_ticket_context(session_id=session_id)
+            from utils.request_context import clear_request_context
+            clear_request_context()
         
         # Calculate response time
         response_time = time.time() - response_start_time
