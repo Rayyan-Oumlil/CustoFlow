@@ -70,8 +70,8 @@ faq_agent = LlmAgent(
        
        - If the tool returns status "error":
          * Only then say you couldn't find it in the knowledge base
-         * Use your general knowledge to provide helpful information
-         * Example: "I don't have that specific information in my knowledge base, but I can tell you that we typically process returns within 30 days. Would you like me to connect you with our support team for more details?"
+         * Do NOT invent policies, numbers or timeframes
+         * Example: "I don't have that information in our help articles. Would you like me to connect you with our support team, or open a ticket so they can follow up?"
     
     3. Always be polite, professional, and helpful
     4. If you can't fully answer, offer to connect them with human support

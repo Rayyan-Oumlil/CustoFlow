@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { apiClient } from "@/lib/api-client"
-import { MOCK_REFINEMENTS, MOCK_INSIGHTS, MOCK_KB_UPDATES } from "@/lib/mock-data"
+import { MOCK_REFINEMENTS, MOCK_INSIGHTS, MOCK_KB_UPDATES, demoOr, DEMO_MODE } from "@/lib/mock-data"
 
 const AGENTS = ["orchestrator", "faq_agent", "order_agent", "sentiment_agent", "escalation_agent"]
 
@@ -32,13 +32,13 @@ interface Refinement {
 }
 
 export default function LearningPage() {
-  const [insights, setInsights]       = useState<any>(MOCK_INSIGHTS)
-  const [refinements, setRefinements] = useState<Refinement[]>([
+  const [insights, setInsights]       = useState<any>(demoOr(MOCK_INSIGHTS))
+  const [refinements, setRefinements] = useState<Refinement[]>(!DEMO_MODE ? [] : [
     ...MOCK_REFINEMENTS.orchestrator.pending_refinements,
     ...MOCK_REFINEMENTS.order_agent.pending_refinements,
     ...MOCK_REFINEMENTS.faq_agent.pending_refinements,
   ] as Refinement[])
-  const [kbUpdates, setKbUpdates]     = useState<any[]>(MOCK_KB_UPDATES)
+  const [kbUpdates, setKbUpdates]     = useState<any[]>(demoOr(MOCK_KB_UPDATES))
   const [loading, setLoading] = useState(false)
   const [activeAgent, setActiveAgent] = useState<string>("all")
   const [applied, setApplied]         = useState<Set<string>>(new Set())

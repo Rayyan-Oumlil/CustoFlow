@@ -1,1 +1,408 @@
-[]
+[
+  {
+    "id": "feedback_1_1797192084",
+    "timestamp": "2026-12-13T20:01:24.331754",
+    "session_id": "test_feedback_session_1797192080",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "The agent gave incorrect information about my order",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 1
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy"
+      ],
+      "topics": [
+        "order"
+      ],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_2_1797192086",
+    "timestamp": "2026-12-13T20:01:26.335226",
+    "session_id": "test_feedback_session_1797192080",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "The agent was slow and gave wrong information",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 2
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy",
+        "speed"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_3_1797192089",
+    "timestamp": "2026-12-13T20:01:29.339089",
+    "session_id": "test_feedback_session_1797192080",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_up",
+    "rating": 5,
+    "comment": "Great help! The agent was very helpful and accurate",
+    "reason": "helpful",
+    "category": "helpfulness",
+    "conversation_context": {},
+    "agent_used": "faq_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "positive",
+      "score": 0.9,
+      "confidence": 0.8,
+      "positive_words": 3,
+      "negative_words": 0
+    },
+    "patterns": {
+      "common_issues": [
+        "helpfulness"
+      ],
+      "topics": [],
+      "agent_specific": "faq_agent",
+      "category_patterns": [
+        "helpfulness"
+      ]
+    }
+  },
+  {
+    "id": "feedback_4_1797192092",
+    "timestamp": "2026-12-13T20:01:32.342919",
+    "session_id": "test_feedback_session_1797192080",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_down",
+    "rating": null,
+    "comment": "The response was incorrect and missing important details",
+    "reason": null,
+    "category": null,
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": false
+  },
+  {
+    "id": "feedback_5_1797192094",
+    "timestamp": "2026-12-13T20:01:34.347445",
+    "session_id": "test_feedback_session_1797192080_multi_0",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "Test feedback 0: incorrect information",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 1
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_6_1797192094",
+    "timestamp": "2026-12-13T20:01:34.849056",
+    "session_id": "test_feedback_session_1797192080_multi_1",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_up",
+    "rating": 5,
+    "comment": "Test feedback 1: very helpful",
+    "reason": "helpful",
+    "category": "helpfulness",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "positive",
+      "score": 0.9,
+      "confidence": 0.8,
+      "positive_words": 1,
+      "negative_words": 0
+    },
+    "patterns": {
+      "common_issues": [
+        "helpfulness"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "helpfulness"
+      ]
+    }
+  },
+  {
+    "id": "feedback_7_1797192095",
+    "timestamp": "2026-12-13T20:01:35.351057",
+    "session_id": "test_feedback_session_1797192080_multi_2",
+    "user_id": "test_feedback_user_1797192080",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "Test feedback 2: incorrect information",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 1
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_8_1797192303",
+    "timestamp": "2026-12-13T20:05:03.862856",
+    "session_id": "test_feedback_session_1797192300",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "The agent gave incorrect information about my order",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 1
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy"
+      ],
+      "topics": [
+        "order"
+      ],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_9_1797192305",
+    "timestamp": "2026-12-13T20:05:05.866694",
+    "session_id": "test_feedback_session_1797192300",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "The agent was slow and gave wrong information",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 2
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy",
+        "speed"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_10_1797192308",
+    "timestamp": "2026-12-13T20:05:08.870897",
+    "session_id": "test_feedback_session_1797192300",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_up",
+    "rating": 5,
+    "comment": "Great help! The agent was very helpful and accurate",
+    "reason": "helpful",
+    "category": "helpfulness",
+    "conversation_context": {},
+    "agent_used": "faq_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "positive",
+      "score": 0.9,
+      "confidence": 0.8,
+      "positive_words": 3,
+      "negative_words": 0
+    },
+    "patterns": {
+      "common_issues": [
+        "helpfulness"
+      ],
+      "topics": [],
+      "agent_specific": "faq_agent",
+      "category_patterns": [
+        "helpfulness"
+      ]
+    }
+  },
+  {
+    "id": "feedback_11_1797192311",
+    "timestamp": "2026-12-13T20:05:11.875482",
+    "session_id": "test_feedback_session_1797192300",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_down",
+    "rating": null,
+    "comment": "The response was incorrect and missing important details",
+    "reason": null,
+    "category": null,
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": false
+  },
+  {
+    "id": "feedback_12_1797192313",
+    "timestamp": "2026-12-13T20:05:13.881092",
+    "session_id": "test_feedback_session_1797192300_multi_0",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "Test feedback 0: incorrect information",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 1
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  },
+  {
+    "id": "feedback_13_1797192314",
+    "timestamp": "2026-12-13T20:05:14.383040",
+    "session_id": "test_feedback_session_1797192300_multi_1",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_up",
+    "rating": 5,
+    "comment": "Test feedback 1: very helpful",
+    "reason": "helpful",
+    "category": "helpfulness",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "positive",
+      "score": 0.9,
+      "confidence": 0.8,
+      "positive_words": 1,
+      "negative_words": 0
+    },
+    "patterns": {
+      "common_issues": [
+        "helpfulness"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "helpfulness"
+      ]
+    }
+  },
+  {
+    "id": "feedback_14_1797192314",
+    "timestamp": "2026-12-13T20:05:14.885253",
+    "session_id": "test_feedback_session_1797192300_multi_2",
+    "user_id": "test_feedback_user_1797192300",
+    "feedback_type": "thumbs_down",
+    "rating": 2,
+    "comment": "Test feedback 2: incorrect information",
+    "reason": "incorrect",
+    "category": "accuracy",
+    "conversation_context": {},
+    "agent_used": "order_agent",
+    "analyzed": true,
+    "sentiment": {
+      "label": "negative",
+      "score": 0.1,
+      "confidence": 0.8,
+      "positive_words": 0,
+      "negative_words": 1
+    },
+    "patterns": {
+      "common_issues": [
+        "accuracy"
+      ],
+      "topics": [],
+      "agent_specific": "order_agent",
+      "category_patterns": [
+        "accuracy"
+      ]
+    }
+  }
+]

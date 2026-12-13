@@ -1,5 +1,5 @@
 """FastAPI server for customer support agent."""
-from fastapi import FastAPI, HTTPException, Request, Query, UploadFile, File, Form
+from fastapi import FastAPI, HTTPException, Request, Query, UploadFile, File, Form, Depends, Header
 from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -49,10 +49,10 @@ app = FastAPI(
 # Using wildcard "*" with allow_credentials=False to allow all origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins
+    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",")],  # e.g. "https://custoflow.vercel.app"
     allow_credentials=False,  # Must be False when using wildcard
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],  # Explicit methods
-    allow_headers=["*"],  # Allow all headers
+    allow_headers=["*"],  # Allow all headers (incl. X-Admin-Key)
     expose_headers=["*"],  # Expose all headers
     max_age=3600,  # Cache preflight for 1 hour
 )
@@ -88,6 +88,17 @@ async def general_exception_handler(request: Request, exc: Exception):
         }
     )
     return response
+
+# Operator/admin protection.
+# Set ADMIN_API_KEY to require an "X-Admin-Key" header on endpoints that change
+# orders, tickets, refunds, metrics or the knowledge base. Unset = open (local dev only).
+import hmac
+def require_admin(x_admin_key: Optional[str] = Header(default=None)):
+    expected = os.getenv("ADMIN_API_KEY")
+    if not expected:
+        return
+    if not x_admin_key or not hmac.compare_digest(x_admin_key, expected):
+        raise HTTPException(status_code=401, detail="Admin key required")
 
 # Create runner with observability plugins
 runner = Runner(
@@ -199,28 +210,10 @@ async def chat(request: ChatRequest, http_request: Request):
         else:
             session_id = request.session_id
         
-        # Check if message contains a customer_id and extract it
-        # Look for patterns like "customer_id: cust_001", "mon customer id est cust_001", "cust_001", etc.
-        import re
+        # Identity comes only from the request (set at login), never from message text:
+        # parsing "cust_002" out of a message let anyone switch to another customer's data.
         customer_id_from_message = None
-        customer_id_patterns = [
-            r'customer[_\s-]?id[:\s]+([A-Za-z0-9_-]+)',
-            r'customer[_\s-]?id[:\s]+([A-Za-z0-9_-]+)',
-            r'cust[_\s-]?id[:\s]+([A-Za-z0-9_-]+)',
-            r'^([A-Za-z0-9_-]{1,50})$',  # Standalone customer ID
-            r'\b(cust_[0-9]+)\b',  # cust_001 format
-            r'\b(CUST-[0-9]+)\b',  # CUST-123 format
-        ]
-        for pattern in customer_id_patterns:
-            match = re.search(pattern, sanitized_message, re.IGNORECASE)
-            if match:
-                potential_id = match.group(1) if match.groups() else match.group(0)
-                # Validate it looks like a customer ID
-                is_valid, _ = validate_customer_id(potential_id)
-                if is_valid:
-                    customer_id_from_message = potential_id
-                    break
-        
+
         # Determine initial customer_id before creating session
         # Priority: 1) customer_id from request, 2) existing context, 3) user_id as default
         from tools.order_tool import get_order_context
@@ -308,7 +301,10 @@ async def chat(request: ChatRequest, http_request: Request):
                 "refund policy", "shipping", "delivery", "order status", "track", "my order",
                 "cancel order", "return policy", "faq", "help with", "information about"
             ]
-            is_simple_question = any(keyword in message_lower for keyword in simple_question_keywords)
+            import re as _re
+            # Whole words/phrases only: plain substrings made "is" match "this", so nearly everything passed
+            is_simple_question = any(_re.search(rf"\b{_re.escape(k)}\b", message_lower) for k in simple_question_keywords if len(k) > 3 or " " in k) \
+                or _re.match(r"^(what|where|when|how|is|are|do|does|can)\b", message_lower) is not None
             
             # Block only if it's NOT a simple question (complex/escalation request)
             if not is_simple_question:
@@ -370,6 +366,8 @@ async def chat(request: ChatRequest, http_request: Request):
         # Set context for conversation tools (so they can access session_id and user_id)
         from tools.conversation_tool import set_conversation_context, clear_conversation_context
         set_conversation_context(session_id=session_id, user_id=request.user_id)
+        from utils.request_context import set_request_context
+        set_request_context(session_id, request.user_id, request.customer_id or existing_customer_id or initial_customer_id)
         logger.info(f"Set conversation context: session_id={session_id}, user_id={request.user_id}")
         
         # Set customer_id context for order tools
@@ -514,20 +512,6 @@ async def chat(request: ChatRequest, http_request: Request):
                                             last_tool_result = result
                                             logger.info(f"✅ Added dict result to tool_results (total: {len(tool_results)})")
                                             
-                                            # Try to detect agent from response content
-                                            # Look for patterns that indicate which agent responded
-                                            result_str = str(result).lower()
-                                            if not detected_agent:  # Only if not already detected
-                                                if "order" in result_str and ("status" in result_str or "tracking" in result_str):
-                                                    detected_agent = "order_agent"
-                                                    logger.info("Detected order_agent from response content")
-                                                elif "ticket" in result_str and ("created" in result_str or "id" in result_str):
-                                                    detected_agent = "escalation_agent"
-                                                    logger.info("Detected escalation_agent from response content")
-                                                elif "refund" in result_str or "shipping" in result_str or "policy" in result_str:
-                                                    detected_agent = "faq_agent"
-                                                    logger.info("Detected faq_agent from response content")
-                                            
                                             # Also extract specific fields if available
                                             if "answer" in result:
                                                 tool_results.append(result["answer"])
@@ -540,18 +524,6 @@ async def chat(request: ChatRequest, http_request: Request):
                                             all_texts.append(result)  # Also add to all_texts so it can be selected as final response
                                             logger.info(f"Captured agent response text from function_response (length: {len(result)})")
                                             
-                                            # Try to detect agent from text content
-                                            if not detected_agent:
-                                                result_lower = result.lower()
-                                                if "order" in result_lower and ("status" in result_lower or "tracking" in result_lower or "order id" in result_lower):
-                                                    detected_agent = "order_agent"
-                                                    logger.info("Detected order_agent from text content")
-                                                elif "ticket" in result_lower and ("created" in result_lower or "ticket id" in result_lower):
-                                                    detected_agent = "escalation_agent"
-                                                    logger.info("Detected escalation_agent from text content")
-                                                elif "refund" in result_lower or "shipping" in result_lower or "policy" in result_lower:
-                                                    detected_agent = "faq_agent"
-                                                    logger.info("Detected faq_agent from text content")
                                     except:
                                         pass
                         
@@ -738,9 +710,10 @@ async def chat(request: ChatRequest, http_request: Request):
                 response_text = "I apologize, but I couldn't generate a response. Please try rephrasing your question."
         finally:
             # Clear context after processing
-            clear_ticket_context()
-            from tools.conversation_tool import clear_conversation_context
-            clear_conversation_context()
+            # Clear only this request's context (the old global clear wiped other users' contexts too)
+            clear_ticket_context(session_id=session_id)
+            from utils.request_context import clear_request_context
+            clear_request_context()
         
         # Calculate response time
         response_time = time.time() - response_start_time
@@ -929,7 +902,7 @@ async def get_ab_test_results(
         raise HTTPException(status_code=500, detail=f"Error getting A/B test results: {str(e)}")
 
 
-@app.post("/ab-testing/create")
+@app.post("/ab-testing/create", dependencies=[Depends(require_admin)])
 async def create_ab_test(request: dict):
     """
     Create a new A/B test for an agent.
@@ -1029,7 +1002,7 @@ async def check_qa(
         logger.error(f"Error in QA check endpoint: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error checking QA: {str(e)}")
 
-@app.post("/metrics/reset")
+@app.post("/metrics/reset", dependencies=[Depends(require_admin)])
 async def reset_metrics():
     """Reset all in-memory metrics (for testing/cleanup)."""
     metrics.reset()
@@ -1552,7 +1525,7 @@ async def get_history(user_id: str, limit: Optional[int] = 50, session_id: Optio
 # IMPORTANT: Specific routes must be defined BEFORE generic routes
 # Order matters in FastAPI - more specific routes first
 
-@app.get("/sessions/all/active")
+@app.get("/sessions/all/active", dependencies=[Depends(require_admin)])
 async def get_all_active_sessions():
     """Get all active sessions for human agent monitoring."""
     try:
@@ -1621,7 +1594,7 @@ class CreateSessionRequest(BaseModel):
     customer_id: Optional[str] = None
 
 
-@app.put("/sessions/{session_id}/close")
+@app.put("/sessions/{session_id}/close", dependencies=[Depends(require_admin)])
 async def close_session(session_id: str):
     """
     Mark a session as inactive/closed.
@@ -1646,7 +1619,7 @@ async def close_session(session_id: str):
         raise HTTPException(status_code=500, detail=f"Failed to close session: {str(e)}")
 
 
-@app.put("/sessions/{session_id}/reopen")
+@app.put("/sessions/{session_id}/reopen", dependencies=[Depends(require_admin)])
 async def reopen_session(session_id: str):
     """
     Reopen a closed session (mark as active again).
@@ -1763,7 +1736,7 @@ async def get_session_metadata(session_id: str):
     return metadata
 
 
-@app.delete("/sessions/{session_id}")
+@app.delete("/sessions/{session_id}", dependencies=[Depends(require_admin)])
 async def delete_session(session_id: str):
     """
     Delete a session and all its messages.
@@ -1788,7 +1761,7 @@ async def delete_session(session_id: str):
     }
 
 
-@app.get("/orders")
+@app.get("/orders", dependencies=[Depends(require_admin)])
 async def get_orders():
     """Get all orders from the system."""
     # Try Supabase first
@@ -1830,7 +1803,7 @@ async def get_order(order_id: str):
     return {"order": order}
 
 
-@app.put("/orders/{order_id}")
+@app.put("/orders/{order_id}", dependencies=[Depends(require_admin)])
 async def update_order(order_id: str, order_data: dict):
     """Update an order in the system."""
     from tools.order_tool import lookup_order, add_order
@@ -1899,7 +1872,7 @@ async def update_order(order_id: str, order_data: dict):
     }
 
 
-@app.delete("/orders/{order_id}")
+@app.delete("/orders/{order_id}", dependencies=[Depends(require_admin)])
 async def delete_order(order_id: str):
     """Delete an order from the system."""
     from tools.order_tool import delete_order as remove_order
@@ -1916,7 +1889,7 @@ async def delete_order(order_id: str):
     }
 
 
-@app.get("/customers")
+@app.get("/customers", dependencies=[Depends(require_admin)])
 async def get_customers():
     """
     Get all customers (for testing/admin purposes).
@@ -1953,7 +1926,7 @@ async def get_customers():
         return {"customers": []}
 
 
-@app.post("/customers")
+@app.post("/customers", dependencies=[Depends(require_admin)])
 async def create_customer(customer_data: dict):
     """
     Create a new customer (for testing purposes).
@@ -2034,7 +2007,7 @@ def generate_order_id() -> str:
         return f"order_{int(time.time())}"
 
 
-@app.post("/orders")
+@app.post("/orders", dependencies=[Depends(require_admin)])
 async def create_order(order_data: dict):
     """
     Create a new order (Admin function).
@@ -2146,7 +2119,7 @@ async def create_order(order_data: dict):
     }
 
 
-@app.get("/tickets")
+@app.get("/tickets", dependencies=[Depends(require_admin)])
 async def get_tickets():
     """Get all tickets from the system."""
     from tools.ticket_tool import get_all_tickets
@@ -2245,7 +2218,7 @@ async def get_ticket_by_session(session_id: str):
         return {"ticket_id": None}
 
 
-@app.put("/tickets/{ticket_id}/status")
+@app.put("/tickets/{ticket_id}/status", dependencies=[Depends(require_admin)])
 async def update_ticket_status_endpoint(ticket_id: str, request: dict):
     """
     Update ticket status.
@@ -2274,7 +2247,7 @@ async def update_ticket_status_endpoint(ticket_id: str, request: dict):
         raise HTTPException(status_code=500, detail=f"Failed to update ticket status: {str(e)}")
 
 
-@app.post("/sessions/send-message")
+@app.post("/sessions/send-message", dependencies=[Depends(require_admin)])
 async def send_session_message(request: dict):
     """
     Send a message directly to a session (human agent intervention).
@@ -2324,7 +2297,7 @@ async def send_session_message(request: dict):
         raise HTTPException(status_code=500, detail=f"Failed to send message: {str(e)}")
 
 
-@app.post("/tickets/{ticket_id}/message")
+@app.post("/tickets/{ticket_id}/message", dependencies=[Depends(require_admin)])
 async def send_ticket_message(ticket_id: str, request: dict):
     """
     Send a message to the customer from a ticket (human agent response).
@@ -2491,7 +2464,7 @@ async def get_agent_refinements_endpoint(agent_name: str):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/agent-refinements/{agent_name}/apply")
+@app.post("/agent-refinements/{agent_name}/apply", dependencies=[Depends(require_admin)])
 async def apply_agent_refinements(agent_name: str):
     """
     Mark refinements as 'applied' (status update only, no code modification).
@@ -2562,7 +2535,7 @@ async def get_pending_kb_updates():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/kb-updates/{update_id}/apply")
+@app.post("/kb-updates/{update_id}/apply", dependencies=[Depends(require_admin)])
 async def apply_single_kb_update(
     update_id: str,
     question: Optional[str] = None,
@@ -2649,7 +2622,7 @@ async def apply_single_kb_update(
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/kb-updates/{update_id}/reject")
+@app.post("/kb-updates/{update_id}/reject", dependencies=[Depends(require_admin)])
 async def reject_kb_update(update_id: str, reason: Optional[str] = None):
     """Reject a KB update suggestion."""
     try:
@@ -2667,7 +2640,7 @@ async def reject_kb_update(update_id: str, reason: Optional[str] = None):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/improvements/run-now")
+@app.post("/improvements/run-now", dependencies=[Depends(require_admin)])
 async def run_improvements_now_endpoint():
     """Manually trigger improvements (refinements + KB updates) immediately."""
     try:
@@ -2682,7 +2655,7 @@ async def run_improvements_now_endpoint():
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.get("/refunds")
+@app.get("/refunds", dependencies=[Depends(require_admin)])
 async def get_refunds():
     """
     Get all refund requests.
@@ -2707,7 +2680,7 @@ async def get_refunds():
         raise HTTPException(status_code=500, detail=f"Failed to fetch refunds: {str(e)}")
 
 
-@app.put("/refunds/{refund_id}/status")
+@app.put("/refunds/{refund_id}/status", dependencies=[Depends(require_admin)])
 async def update_refund_status(refund_id: str, request: dict):
     """
     Update the status of a refund request.

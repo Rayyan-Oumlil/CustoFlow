@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { apiClient } from "@/lib/api-client"
-import { MOCK_TICKETS } from "@/lib/mock-data"
+import { MOCK_TICKETS, demoOr, DEMO_MODE } from "@/lib/mock-data"
 
 const PRIORITY_COLOR: Record<string, string> = {
   urgent: "#c5503e",
@@ -21,7 +21,7 @@ const STATUS_BADGE: Record<string, [string, string]> = {
 type Filter = "all" | "open" | "in_progress" | "resolved" | "urgent"
 
 export default function TicketsPage() {
-  const [tickets, setTickets] = useState<any[]>(MOCK_TICKETS)
+  const [tickets, setTickets] = useState<any[]>(demoOr(MOCK_TICKETS))
   const [loading, setLoading] = useState(false)
   const [filter, setFilter]   = useState<Filter>("all")
   const [selected, setSelected] = useState<any | null>(null)

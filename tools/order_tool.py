@@ -350,7 +350,7 @@ def delete_order(order_id: str) -> bool:
         return False
 
 
-def lookup_order(order_id: str) -> Dict[str, any]:
+def _lookup_order_unchecked(order_id: str) -> Dict[str, any]:
     """
     Look up order information by order ID.
     
@@ -481,6 +481,35 @@ def lookup_order(order_id: str) -> Dict[str, any]:
         }
 
 
+
+def lookup_order(order_id: str) -> Dict[str, any]:
+    """
+    Look up order information by order ID.
+
+    Only orders that belong to the signed-in customer are returned during a chat.
+
+    Args:
+        order_id: The order ID to look up
+
+    Returns:
+        Dictionary with status and order information, or an error if not found
+    """
+    result = _lookup_order_unchecked(order_id)
+    try:
+        from utils.request_context import get_request_context
+        current = get_request_context().get("customer_id")
+        owner = (result.get("order") or {}).get("customer_id")
+        if result.get("status") == "success" and current and owner and str(owner).lower() != current:
+            # Same answer as a missing order, so IDs of other customers can't be probed
+            return {
+                "status": "error",
+                "error_message": f"Order {order_id} not found",
+                "helpful_info": "Please check the order number in your confirmation email.",
+            }
+    except Exception:
+        pass
+    return result
+
 def get_customer_orders(customer_id: Optional[str] = None, session_id: Optional[str] = None) -> Dict[str, any]:
     """
     Get all orders for a customer.
@@ -495,12 +524,12 @@ def get_customer_orders(customer_id: Optional[str] = None, session_id: Optional[
     try:
         # If session_id not provided, try to get it from any available context
         if not session_id:
-            # Try to get session_id from the most recent context entry
-            with _order_context_lock:
-                if _order_contexts:
-                    # Get the most recent context (last entry in dict)
-                    latest_context = list(_order_contexts.values())[-1] if _order_contexts else {}
-                    session_id = latest_context.get("session_id")
+            # Use this request's own context (never another session's)
+            from utils.request_context import get_request_context
+            rctx = get_request_context()
+            session_id = rctx.get("session_id")
+            if not customer_id and rctx.get("customer_id"):
+                customer_id = rctx["customer_id"]
         
         # If customer_id not provided, try to get it from context
         if not customer_id and session_id:

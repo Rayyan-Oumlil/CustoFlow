@@ -37,7 +37,7 @@
   --ws-line: #e8dfcf;
   --ws-line2: #ddd2bf;
   --ws-dim: #7c7263;
-  --ws-mut: #a99b86;
+  --ws-mut: #756b5c;  /* was #a99b86 (2.5:1); now >= 4.5:1 on card and soft */
   --ws-acc: #c4663f;
   --ws-acc2: #dd8a5b;
   --ws-accbg: #f8ebe1;
@@ -83,7 +83,7 @@ html[data-mode=dark] {
   --ws-line: #322a1f;
   --ws-line2: #3d3324;
   --ws-dim: #aa9c86;
-  --ws-mut: #766a57;
+  --ws-mut: #a3957f;  /* was #766a57 (3.3:1 on dark card) */
   --ws-acc: #e08a5c;
   --ws-acc2: #eda878;
   --ws-accbg: #2a1d13;
@@ -503,12 +503,12 @@ html[data-mode=dark] {
   display: flex; gap: 2px; background: var(--ws-soft);
   padding: 3px; border-radius: 11px; margin-top: 13px;
 }
-.ws-ctabs a {
+.ws-ctabs button {
   flex: 1; text-align: center; padding: 6px 0;
   border-radius: 8px; font-size: 12.5px; font-weight: 600;
   color: var(--ws-dim); cursor: pointer;
 }
-.ws-ctabs a.on { background: var(--card); color: var(--ws-acc); box-shadow: var(--ws-shadow); }
+.ws-ctabs button.on { background: var(--card); color: var(--ws-acc); box-shadow: var(--ws-shadow); }
 .ws-convs {
   flex: 1 1 auto; overflow-y: auto;
   padding: 4px 10px 14px; min-height: 0;
@@ -570,11 +570,11 @@ html[data-mode=dark] {
   display: flex; flex-direction: column; gap: 14px; min-height: 0;
 }
 .ws-msg { max-width: 74%; display: flex; flex-direction: column; gap: 4px; }
-.ws-msg.cust { align-self: flex-start; }
-.ws-msg.agent { align-self: flex-end; align-items: flex-end; }
+.ws-msg.cust { align-self: flex-end; align-items: flex-end; }
+.ws-msg.agent { align-self: flex-start; }
 .ws-bub { padding: 12px 16px; border-radius: 16px; font-size: 13.5px; line-height: 1.5; }
-.ws-msg.cust .ws-bub { background: var(--card); border: 1px solid var(--ws-line); border-bottom-left-radius: 5px; color: var(--foreground); }
-.ws-msg.agent .ws-bub { background: var(--ws-acc); color: #fff; border-bottom-right-radius: 5px; }
+.ws-msg.agent .ws-bub { background: var(--card); border: 1px solid var(--ws-line); border-bottom-left-radius: 5px; color: var(--foreground); white-space: pre-wrap; }
+.ws-msg.cust .ws-bub { background: var(--ws-acc-strong); color: #fff; border-bottom-right-radius: 5px; white-space: pre-wrap; }
 .ws-mt { font-size: 10.5px; color: var(--ws-mut); font-weight: 600; padding: 0 4px; }
 .ws-sysmsg {
   align-self: center; font-size: 11.5px; color: var(--ws-mut);
@@ -690,3 +690,80 @@ html[data-mode=dark] {
 .ws-donut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .ws-donut-label { color: var(--ws-dim); font-weight: 500; flex: 1; }
 .ws-donut-val { font-family: 'Newsreader', serif; font-size: 15px; font-weight: 500; color: var(--foreground); }
+
+
+/* ── Review fixes (Dec 2026): accessible colours, buttons, layout, mobile ── */
+:root { --ws-acc-strong: #a4512f; }                  /* 5.5:1 with white text */
+html[data-mode=dark] { --ws-acc-strong: #b5583a; }  /* >= 4.5:1 with white text */
+.ws-send, .ws-tbtn.acc { background: var(--ws-acc-strong) !important; }
+
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ws-acc); outline-offset: 2px; border-radius: 8px;
+}
+.ws-cinput:focus-visible { outline: 2px solid var(--ws-acc); }
+
+/* Elements that became real <button>s keep their old look */
+.ws-ctabs button, .ws-citem, .ws-sugg, .ws-starter {
+  font: inherit; color: inherit; border: 0; background: none; text-align: left; cursor: pointer;
+}
+.ws-ctabs button { text-align: center; }
+.ws-citem { width: 100%; }
+.ws-sugg { width: 100%; border: 1px solid var(--ws-line); }
+
+.ws-starters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ws-starter {
+  border: 1px solid var(--ws-line); background: var(--card); color: var(--foreground);
+  border-radius: 999px; padding: 8px 14px; font-size: 13px;
+}
+.ws-starter:hover { border-color: var(--ws-acc); }
+.ws-inline-error {
+  margin: 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px;
+  background: var(--ws-negbg); color: var(--foreground); border: 1px solid var(--ws-neg);
+}
+.ws-failed { font-size: 12px; color: var(--ws-neg); font-weight: 600; padding: 0 4px; }
+.ws-failed button { font: inherit; color: var(--ws-neg); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0; }
+
+/* Panes get fixed widths so the chat fills the screen even before data loads */
+.ws-clist { flex: 0 0 290px; }
+.ws-thread { flex: 1 1 auto; }
+.ws-ctx { flex: 0 0 270px; }
+.ws-page, .ws-fill { height: calc(100dvh - 62px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1100px) {
+  .ws-ctx { display: none; }
+  .ws-kpis { grid-template-columns: repeat(3, 1fr); }
+  .ws-agcards { grid-template-columns: repeat(3, 1fr); }
+  .ws-r1, .ws-r2 { grid-template-columns: 1fr; }
+  .ws-r3 { grid-template-columns: 1fr 1fr; }
+  .ws-search { display: none; }
+}
+
+/* ── Phone ── */
+@media (max-width: 720px) {
+  html, body { overflow-x: hidden; }
+  .ws-topbar { padding: 0 12px; gap: 8px; }
+  .ws-brand-name { display: none; }
+  .ws-nav { overflow-x: auto; flex: 1 1 auto; min-width: 0; scrollbar-width: none; margin-left: 0; }
+  .ws-nav a { white-space: nowrap; }
+  .ws-avatar { display: none; }
+  .ws-fill { flex-direction: column; }
+  .ws-clist { flex: 0 0 auto; max-height: 34dvh; border-right: 0; border-bottom: 1px solid var(--ws-line); }
+  .ws-thread { flex: 1 1 auto; min-height: 0; }
+  .ws-msg { max-width: 88%; }
+  .ws-msgs { padding: 16px 14px; }
+  .ws-composer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .ws-cinput { font-size: 16px; } /* stops iOS zoom on focus */
+  .ws-kpis, .ws-agcards, .ws-r3 { grid-template-columns: 1fr 1fr; }
+  .ws-phead { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 14px 12px; }
+  .ws-page table { display: block; overflow-x: auto; }
+}
+
+.ws-demo-badge {
+  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--ws-warnbg); color: var(--foreground); border: 1px solid var(--ws-warn);
+}
